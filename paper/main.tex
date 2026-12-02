@@ -1,0 +1,624 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\pmat}{\operatorname{pm}}
+\newcommand{\cG}{\mathcal G}
+
+\title{Every edge of a cubic graph lies in at most $2^{\lfloor n/3\rfloor}$ Hamilton cycles}
+\author{Srijit Iyer}
+\date{1 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Eppstein conjectured that in every cubic graph on $n$ vertices each edge lies in at most $2^{\lfloor n/3\rfloor}$ Hamilton cycles. We prove this conjecture.
+
+We also answer a question Eppstein raised again in 2026: every cubic graph on $n$ vertices has at most $2^{n/3}$ Hamilton cycles, except when $n\in\{4,6,10\}$, where the maxima are $3$, $6$ and $12$. The bound is attained for every $n\equiv0\pmod 6$ with $n\ge12$, and in fact the maximum is exactly $2^{\lfloor n/3\rfloor}$ for every $n\ge16$; this sharpening is computer-assisted. This improves the previous upper bound $O(1.276^n)$ due to Gebauer. The proof also lists all Hamilton cycles in time $2^{n/3}n^{O(1)}$, which is optimal; Eppstein had asked whether his $O(2^{3n/8})$ listing bound was tight.
+
+The proof is an induction over cubic multigraphs, in which each digon is charged as one extra vertex. Its base case is a sharp bound on perfect matchings: if $H$ is a connected subcubic graph of girth at least five with a vertex of degree at most two, and $H$ is not $K_2$, $C_6$ or $\theta(3,3,3)$, then $\pmat(H)\le 2^{(e(H)-v(H)/2-1)/3}$. One step in the proof of this bound is a finite computer enumeration. The bounds on Hamilton cycles and on perfect matchings, with all of their finite checks, have been formally verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a graph $G$ and an edge $e$ of $G$, let $h(G,e)$ denote the number of Hamilton cycles of $G$ that contain $e$.
+
+\subsection{Background}
+In his work on the traveling salesman problem for cubic graphs, Eppstein~\cite{E} proved that every graph of maximum degree three has $O(2^{3n/8})$ Hamilton cycles. He also gave cubic graphs with $2^{n/3}$ Hamilton cycles, and on the basis of computer experiments he conjectured the following.
+
+\begin{conjecture}[Eppstein~\cite{E}]
+In any $n$-vertex cubic graph, each edge participates in at most $2^{\lfloor n/3\rfloor}$ Hamilton cycles.
+\end{conjecture}
+
+Gebauer~\cite{G} improved the upper bound on the number of Hamilton cycles of an $n$-vertex cubic graph to $O(1.276^n)$. In April 2026 Eppstein asked again whether $2^{n/3}$ is the maximum~\cite{E2}.
+
+\subsection{Main results}
+
+\begin{theorem}\label{thm:main}
+For every simple cubic graph $G$ on $n$ vertices and every edge $e$ of $G$,
+\[ h(G,e)\le 2^{\lfloor n/3\rfloor}. \]
+\end{theorem}
+
+Equality holds for $K_4$, $K_{3,3}$, the cube, the Wagner graph and the Heawood graph. In the Heawood graph every edge lies in $16=2^{\lfloor 14/3\rfloor}$ Hamilton cycles. Equality also holds for the connecting edges of Eppstein's necklaces of copies of $K_{3,3}-e$.
+
+\begin{corollary}\label{cor:total}
+Every simple cubic graph on $n$ vertices has at most $\tfrac32\cdot2^{\lfloor n/3\rfloor}$ Hamilton cycles. Consequently, the maximum number of Hamilton cycles in an $n$-vertex cubic graph lies between $2^{n/3}$ and $\tfrac32\cdot 2^{n/3}$ for all $n\equiv0\pmod 6$.
+\end{corollary}
+
+\begin{proof}
+Every Hamilton cycle contains $n$ of the $3n/2$ edges. Hence $n\cdot\#\mathrm{HC}(G)=\sum_e h(G,e)\le \tfrac{3n}{2}\,2^{\lfloor n/3\rfloor}$. The lower bound is Eppstein's construction~\cite{E}. $K_{3,3}$, which has six Hamilton cycles, shows that the factor $\tfrac32$ cannot be removed for all $n$.
+\end{proof}
+
+Corollary~\ref{cor:total} is attained by $K_4$, $K_{3,3}$, the cube, a $10$-vertex graph and the Heawood graph ($n=14$, $24$ Hamilton cycles), but by no cubic graph with $n=12$ or $n\ge16$ (Theorems~\ref{thm:total} and~\ref{thm:exact}). The next theorem settles Eppstein's question; it determines the maximum exactly for $n\equiv 0\pmod 6$.
+
+\begin{theorem}\label{thm:total}
+Let $G$ be a simple cubic graph on $n$ vertices, and let $h(G)$ be its number of Hamilton cycles. Then $h(G)\le 2^{n/3}$, unless $n\in\{4,6,10\}$. For those orders the maximum is $3$, $6$ and $12$, attained by $K_4$, $K_{3,3}$ and a $10$-vertex graph. For every $n\equiv0\pmod6$ with $n\ge12$, equality is attained by Eppstein's construction.
+\end{theorem}
+
+Theorem~\ref{thm:total} answers Eppstein's question~\cite{E2}: apart from three small orders, $2^{n/3}$ is the maximum. Section~\ref{sec:exact} sharpens this: for every $n\ge16$ the maximum is exactly $2^{\lfloor n/3\rfloor}$ (Theorem~\ref{thm:exact}).
+
+Theorems~\ref{thm:main}, \ref{thm:total} and~\ref{thm:exact} have been formalized in Lean~4 with Mathlib, with all of their finite checks and with no unproved steps (Section~\ref{sec:lean}). No step of the proofs, formal or informal, enumerates all cubic graphs of some order.
+
+\subsection{Method}
+The main tool is a bound on perfect matchings. Write $\pmat(X)$ for the number of perfect matchings of a graph $X$, and let $J=\theta(3,3,3)$ be the graph consisting of two vertices joined by three internally disjoint paths of length three.
+
+\begin{theorem}\label{thm:pm}
+Let $H$ be a connected graph with maximum degree at most $3$ and girth at least $5$, having a vertex of degree at most $2$. If $H\notin\{K_2,C_6,J\}$, then
+\[ \pmat(H)\le 2^{\,(e(H)-v(H)/2-1)/3}. \]
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:pm} sharpens part (b) of Theorem~6 of Ara\'ujo, Balogh and Wang~\cite{ABW}. In their notation it improves the constant $c_1=\alpha^{-2}+\alpha^{-7}\approx0.828$ to $\alpha^{-1}\approx 0.794$, where $\alpha=2^{1/3}$. It also extends the statement from bipartite to non-bipartite graphs.
+
+The normalisation $\alpha^{-(e-v/2)}\pmat$ and the exceptional graphs $K_2,C_6,J$ are taken from~\cite{ABW}.
+
+Equality holds, for example, for $P_4$, for $C_8$, and for the Heawood graph minus an edge.
+\end{remark}
+
+Theorem~\ref{thm:pm} disposes of those cubic graphs in which every $4$-cycle passes through the prescribed edge (Section~\ref{sec:proof}). The remaining graphs are handled by an induction over cubic multigraphs (Theorem~\ref{thm:multi}).
+
+\section{Perfect matchings in subcubic graphs of girth at least five}\label{sec:pm}
+
+Throughout, $\alpha=2^{1/3}$, so $\alpha^3=2$.
+
+\subsection{Notation}
+For a graph $X$ put $k(X)=e(X)-v(X)/2$ and
+\[ \phi(X)=\alpha^{-k(X)}\pmat(X). \]
+\begin{itemize}
+\item $\phi$ is multiplicative over connected components.
+\item $\phi(\emptyset)=1$.
+\item $\phi(X)=0$ whenever $X$ has a component of odd order.
+\end{itemize}
+
+Let $\cG$ be the class of connected graphs of maximum degree at most $3$, girth at least $5$ and minimum degree at most $2$. Its \emph{exceptional} members are:
+\begin{itemize}
+\item $K_2$, with $\phi(K_2)=1$;
+\item $C_6$, with $\phi(C_6)=2\alpha^{-3}=1$;
+\item $J$, with $\pmat(J)=3$ and $\phi(J)=3\alpha^{-5}\approx0.945$.
+\end{itemize}
+In this notation, Theorem~\ref{thm:pm} says $\phi(H)\le\alpha^{-1}$ for every non-exceptional $H\in\cG$.
+
+\subsection{Children}
+Let $H\in\cG$, $S\subsetneq V(H)$ and $X=H-S$. Since $H$ is connected, every component $K$ of $X$ contains a neighbour of $S$. Hence $K$ has minimum degree at most $2$, and so $K\in\cG$ or $K=K_1$.
+
+We call $X$ \emph{good} if some component of $X$ is not one of $K_2$, $C_6$, $J$ (for instance $K_1$, or any component of odd order). Otherwise $X$ is \emph{bad}. In that case every component of $X$ is $K_2$, $C_6$ or $J$, and the number of components is at most the number of edges between $S$ and $X$.
+
+\subsection{The finite families}
+Some configurations in the proof below are settled by direct computation. For a \emph{core} graph $C$ and nonnegative integers $s_v$ ($v\in V(C)$), let $\mathcal F(C;s)$ be the set of graphs obtained from $C$ in two steps:
+\begin{enumerate}
+\item take the disjoint union with any collection of at most $\sum_v s_v$ graphs, each isomorphic to $K_2$, $C_6$ or $J$;
+\item add exactly $s_v$ edges from each core vertex $v$ to vertices of these components, so that every component receives at least one added edge.
+\end{enumerate}
+
+\begin{lemma}[computer-assisted]\label{lem:families}
+Let $(C;s)$ be one of the five rows of Table~\ref{tab:families}. Every graph in $\mathcal F(C;s)$ that is simple, connected, of even order, of maximum degree at most $3$ and girth at least $5$, and is not itself exceptional, satisfies $\phi\le\alpha^{-1}$.
+\end{lemma}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llll}
+\toprule
+used in & core $C$ & $s$ & graphs generated\\
+\midrule
+Case 2 & edge $xy_1$ & $s_x=1$, $s_{y_1}=2$ & 8{,}880\\
+Case 3a & edge $x_1x_2$ & $s_{x_1}=s_{x_2}=1$ & 314\\
+Case 3a & path $yx_1x_2z$ & $s_y=s_z=2$ & 374{,}904\\
+Case 3c & path $x_1x_2x_3x_4$ & $s_{x_1}=s_{x_4}=1$ & 336\\
+Case 3c & path $yx_1x_2x_3$ & $s_y=2$, $s_{x_3}=1$ & 9{,}776\\
+\bottomrule
+\end{tabular}
+\caption{The five families of Lemma~\ref{lem:families}. Graphs were generated over every choice of components and of attachment vertices, with no isomorphism reduction.}
+\label{tab:families}
+\end{table}
+
+\begin{proof}
+This is an exhaustive enumeration, described in Appendix~\ref{app:comp}. Perfect matchings were counted by two independent programs, which agree.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:pm}}
+We use induction on $v(H)$. Let $H\in\cG$ be non-exceptional.
+
+\begin{itemize}
+\item \emph{Children have $\phi\le1$.} By the induction hypothesis and the values of the exceptional graphs, $\phi(K)\le 1$ for every component $K$ of a child $X=H-S$, so $\phi(X)\le1$.
+\item \emph{Good children have $\phi\le\alpha^{-1}$.} If $X$ is good, then $\phi(X)\le\alpha^{-1}$.
+\item \emph{Removing $S$.} If the perfect matchings of $H$ that contain a prescribed set of edges covering $S$ correspond to the perfect matchings of $H-S$, then their contribution to $\phi(H)$ is $\alpha^{-(k(H)-k(H-S))}\phi(H-S)$. Here $k(H)-k(H-S)$ is the number of edges meeting $S$ minus $|S|/2$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Case 0: $v(H)$ is odd.} Then $\phi(H)=0$.
+
+\smallskip\noindent\textbf{Case 1: some vertex $z$ has degree $1$.} Let $w$ be its neighbour.
+\begin{itemize}
+\item If $d(w)=1$, then $H=K_2$.
+\item Otherwise every perfect matching contains $zw$, and $\phi(H)=\alpha^{-(d(w)-1)}\phi(H-z-w)\le\alpha^{-1}$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Case 2: some vertex $x$ of degree $2$ has both neighbours $y_1,y_2$ of degree $3$.} By girth, $y_1\not\sim y_2$. Matching $x$ with $y_1$ or with $y_2$ gives
+\[ \phi(H)=\alpha^{-3}\bigl(\phi(H-x-y_1)+\phi(H-x-y_2)\bigr). \]
+\begin{itemize}
+\item If both children are good, then $\phi(H)\le2\alpha^{-4}=\alpha^{-1}$.
+\item If $H-x-y_i$ is bad, then $H$ lies in the first family of Table~\ref{tab:families}, with core $\{x,y_i\}$, and Lemma~\ref{lem:families} applies.
+\end{itemize}
+
+\smallskip\noindent\textbf{Case 3: otherwise.} No vertex has degree $1$, and every vertex of degree $2$ has a neighbour of degree $2$. The vertices of degree $2$ induce a disjoint union of paths and cycles, and a cycle among them is a component of $H$.
+
+\emph{$H$ is a cycle $C_m$.} By girth $m\ge5$. If $m$ is odd, then $\phi=0$. The case $m=6$ is excluded. If $m\ge8$ is even, then $\phi(C_m)=2\alpha^{-m/2}\le2\alpha^{-4}=\alpha^{-1}$.
+
+\emph{$H$ is not a cycle.} Let $x_1x_2\cdots x_t$ be a maximal path of degree-$2$ vertices; then $t\ge 2$. Let $y$ be the neighbour of $x_1$ and $z$ the neighbour of $x_t$ outside the path. Both have degree $3$.
+
+\emph{Case 3a: $t=2$.} Girth $5$ gives $y\neq z$ and $y\not\sim z$. A perfect matching contains either $x_1x_2$, or both $x_1y$ and $x_2z$. Hence
+\[ \phi(H)=\alpha^{-2}\phi(H-x_1-x_2)+\alpha^{-5}\phi(H-\{y,x_1,x_2,z\}). \]
+\begin{itemize}
+\item If both children are good, then $\phi(H)\le\alpha^{-3}+\alpha^{-6}=\tfrac34<\alpha^{-1}$.
+\item Otherwise $H$ lies in the second or third family.
+\end{itemize}
+
+\emph{Case 3b: $t=3$.} Girth gives $y\ne z$. If $x_2x_1$ is matched, then so is $x_3z$; if $x_2x_3$ is matched, then so is $x_1y$. Hence
+\[ \phi(H)=\alpha^{-4}\bigl(\phi(H-\{x_1,x_2,x_3,z\})+\phi(H-\{y,x_1,x_2,x_3\})\bigr)\le 2\alpha^{-4}=\alpha^{-1}. \]
+
+\emph{Case 3c: $t\ge4$.} If $x_1x_2$ is matched, then so is $x_3x_4$; if $x_1y$ is matched, then so is $x_2x_3$. Hence
+\[ \phi(H)=\alpha^{-3}\phi(H-\{x_1,\dots,x_4\})+\alpha^{-4}\phi(H-\{y,x_1,x_2,x_3\}). \]
+\begin{itemize}
+\item If both children are good, then $\phi(H)\le\alpha^{-4}+\alpha^{-5}<\alpha^{-1}$.
+\item Otherwise $H$ lies in the fourth or fifth family.
+\end{itemize}
+
+\emph{The families are complete.} In every case above where a child $H-S$ is bad, $H$ is obtained from the core $H[S]$ by attaching the components of $H-S$ along the edges leaving $S$.
+\begin{itemize}
+\item Those components are copies of $K_2$, $C_6$ and $J$.
+\item The core has the stated edges, and no others, by the degree conditions and the girth.
+\item The numbers of edges leaving the core vertices are as in Table~\ref{tab:families}.
+\end{itemize}
+So $H$ belongs to the corresponding family, and Lemma~\ref{lem:families} gives $\phi(H)\le\alpha^{-1}$. \qed
+
+\section{Cubic multigraphs}\label{sec:multi}
+
+\subsection{Definitions and statement}
+A \emph{cubic multigraph} is a loopless $3$-regular multigraph in which any two vertices are joined by at most two edges. A pair of vertices joined by two edges is a \emph{digon}. Parallel edges are distinguishable, and a Hamilton cycle is a set of edges. Let $p(G)$ be the number of digons, $N(G)=v(G)+p(G)$, and $F(N)=2^{\lfloor N/3\rfloor}$.
+
+$F$ has the following properties:
+\begin{itemize}
+\item $F$ is non-decreasing;
+\item $F(N_1)F(N_2)\le F(N_1+N_2)$;
+\item $2F(N-3)=F(N)$, and hence $2F(N-4)\le F(N)$.
+\end{itemize}
+
+\begin{theorem}\label{thm:multi}
+For every cubic multigraph $G$ and every edge $e$ of $G$, $h(G,e)\le F(N(G))$.
+\end{theorem}
+
+Theorem~\ref{thm:main} is the case $p(G)=0$. The bound is attained, for example, by an even cycle whose edges are alternately single and doubled.
+
+\subsection{Proof of Theorem~\ref{thm:multi}}
+We use induction on $v(G)$. Let $n=v(G)$, $p=p(G)$ and $N=n+p$. The steps below reduce $G$ to smaller cubic multigraphs, except for six small graphs, which we check directly.
+\begin{itemize}
+\item In $K_4$, $K_{3,3}$ and the cube every edge lies in $2=F(4)$, $4=F(6)$ and $4=F(8)$ Hamilton cycles, respectively.
+\item The Wagner graph (the M\"obius ladder with four rungs) has $5$ Hamilton cycles, and each edge lies in at most $4=F(8)$ of them.
+\item The multigraphs $D_4$ and $D_6$ of Step~1 have $N=6$ and $N=8$, and $4=F(6)=F(8)$ Hamilton cycles each.
+\end{itemize}
+
+\smallskip\noindent\textbf{Step 0.} If $G$ is disconnected or has a bridge, then $h(G,e)=0$.
+
+\smallskip\noindent\textbf{Step 1 (digons).} Let $u,v$ span a digon, and let $x$ and $y$ be the third neighbours of $u$ and $v$.
+\begin{itemize}
+\item If $x=y$, then the third edge at $x$ is a bridge.
+\item Otherwise every Hamilton cycle contains a path $x\,u\,v\,y$, and there are two choices of the edge $uv$.
+\end{itemize}
+
+\emph{If $x\not\sim y$,} let $G'=G-\{u,v\}+xy$. Hamilton cycles of $G$ through $e$ correspond two-to-one to Hamilton cycles of $G'$ through $e'$. The correspondence is one-to-one when $e$ is one of the two $uv$ edges. Here $e'=xy$ if $e$ meets $\{u,v\}$, and $e'=e$ otherwise. Since $N(G')=N-3$, we get $h(G,e)\le 2F(N-3)=F(N)$.
+
+\emph{If $x\sim y$} and $xy$ is a digon, then $G$ is $D_4$: the digons $uv$ and $xy$ joined by the edges $ux$ and $vy$. Otherwise $xy$ is simple. Let $x_2$ and $y_2$ be the third neighbours of $x$ and $y$.
+\begin{itemize}
+\item If $x_2=y_2$, then the third edge at $x_2$ is a bridge.
+\item If $x_2y_2$ is a digon, then $G$ is $D_6$: the digons $uv$ and $x_2y_2$ together with the edges $ux,vy,xy,xx_2,yy_2$.
+\item Otherwise every Hamilton cycle contains $x_2\,x\,u\,v\,y\,y_2$ and avoids $xy$.
+\end{itemize}
+In the last case let $G''=G-\{u,v,x,y\}+x_2y_2$, so that $N(G'')\le N-4$, and obtain $h(G,e)\le 2F(N-4)=F(N-1)$. (We have $h(G,e)=0$ if $e=xy$.) This argument uses the induction hypothesis only for $G''$, and $D_6$ has $N=8$ and four Hamilton cycles. So the following holds for every cubic multigraph $H\ne D_4$ with at most $n$ vertices that has a digon whose outer neighbours are adjacent: every edge of $H$ lies in at most $F(N(H)-1)$ Hamilton cycles of $H$. We use this in Step~5, for a multigraph $H$ with fewer than $n$ vertices.
+
+From now on $G$ is simple.
+
+\smallskip\noindent\textbf{Step 2 (2-edge-cuts).} Let $\{x_1y_1,x_2y_2\}$ be a $2$-edge-cut with sides $X\ni x_1,x_2$ and $Y\ni y_1,y_2$. Every Hamilton cycle uses both cut edges. Therefore $h(G,e)=P_XP_Y$, where $P_X$ is the number of Hamilton paths of $G[X]$ from $x_1$ to $x_2$ (through $e$ if $e\in E(G[X])$), and similarly for $P_Y$.
+
+\emph{If $x_1\not\sim x_2$,} then $G[X]+x_1x_2$ is a simple cubic graph on $|X|<n$ vertices, and $P_X\le F(|X|)$ by induction.
+
+\emph{If $x_1\sim x_2$,} let $x_1'$ and $x_2'$ be the third neighbours of $x_1$ and $x_2$ in $X$.
+\begin{itemize}
+\item Every such path has the form $x_1x_1'\cdots x_2'x_2$.
+\item $\{x_1x_1',x_2x_2'\}$ is a $2$-edge-cut, so $P_X$ equals the corresponding count for $X\setminus\{x_1,x_2\}$.
+\item If $x_1'=x_2'$, then $P_X=0$, since $X=\{x_1,x_2,x_1'\}$ would give a third edge leaving $X$.
+\end{itemize}
+Iterating, $P_X\le F(|X|)$ in all cases. Hence $h(G,e)\le F(|X|)F(|Y|)\le F(n)$.
+
+From now on $G$ is $3$-edge-connected.
+
+\smallskip\noindent\textbf{Step 3 (triangles).} Let $T=abc$ be a triangle of $G\ne K_4$.
+\begin{itemize}
+\item The outer neighbours $a',b',c'$ are distinct. If, say, $a'=b'$, then $T\cup\{a'\}$ is bounded by two edges.
+\item So $G/T$ is a simple cubic graph on $n-2$ vertices.
+\item A Hamilton cycle traverses $T$ along the unique Hamilton path of $T$ between the two outer edges it uses. This gives a bijection between the Hamilton cycles of $G$ and of $G/T$.
+\item Under this bijection, the cycles through $e$ correspond to the cycles through an edge $e^*$ of $G/T$. For a triangle edge $e=ab$, take $e^*$ to be the image of $cc'$.
+\end{itemize}
+Hence $h(G,e)\le F(n-2)\le F(n)$.
+
+From now on $G$ is triangle-free.
+
+\smallskip\noindent\textbf{Step 4 (every $4$-cycle contains $e$).} Then $G-e$ is connected, has girth at least $5$, and has exactly two vertices of degree $2$ and none of degree $1$, so it is not exceptional.
+\begin{itemize}
+\item The complement of a Hamilton cycle through $e$ is a perfect matching of $G-e$, so $h(G,e)\le\pmat(G-e)$.
+\item Since $e(G-e)-n/2=n-1$, Theorem~\ref{thm:pm} gives $\pmat(G-e)\le 2^{(n-2)/3}\le F(n)$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Step 5 (a $4$-cycle $Q=abcd$ with $e\notin E(Q)$).} $Q$ is induced, since $G$ is triangle-free. Let $aa',bb',cc',dd'$ be its \emph{legs}, where $a',b',c',d'$ are the \emph{ports}. Consecutive ports are distinct, again because $G$ is triangle-free.
+
+\emph{(5a) $a'=c'$ and $b'=d'$.} Then $Q\cup\{a',b'\}$ is bounded by the third edges of $a'$ and $b'$. Unless $a'\sim b'$, this is a $2$-edge-cut. So $a'\sim b'$ and $G=K_{3,3}$.
+
+\emph{(5b) $a'=c'=:w$ and $b'\ne d'$.}
+\begin{itemize}
+\item Let $w''$ be the third neighbour of $w$. If $w''=b'$, then $Q\cup\{w,b'\}$ is bounded by two edges; so $w''\notin\{b',d'\}$.
+\item Hence $G'=G-V(Q)+wb'+wd'$ is a simple cubic graph on $n-4$ vertices.
+\item By Lemma~\ref{lem:5b} below, $h(G,e)\le 2F(n-4)\le F(n)$.
+\end{itemize}
+
+\emph{(5c) The four ports are distinct.} Call the side $ab$ \emph{covered} if $a'\sim b'$, and similarly for the other sides.
+\begin{itemize}
+\item If three sides are covered, say $ab,bc,cd$, then $b'$ and $c'$ are saturated. The only remaining edges leave $Q\cup\{a',b',c',d'\}$ at $a'$ and at $d'$. Since there is no $2$-edge-cut, $a'\sim d'$ and $G$ is the cube. So we may assume that at most two sides are covered.
+\item[(i)] \emph{No two opposite sides are covered.} Then $G_1=G-V(Q)+a'b'+c'd'$ and $G_2=G-V(Q)+b'c'+d'a'$ are cubic multigraphs on $n-4$ vertices with at most one digon each. By Lemma~\ref{lem:5c}, $h(G,e)\le F(n-3)+F(n-3)=F(n)$.
+\item[(ii)] \emph{Two opposite sides are covered,} say $ab$ and $cd$. Let $a'',b'',c'',d''$ be the third neighbours of $a',b',c',d'$; for example, the neighbours of $a'$ are $a$, $b'$ and $a''$. If $a''=c'$ and $b''=d'$, then $G$ is the Wagner graph. Otherwise $\{a'',b''\}\ne\{c',d'\}$, since $a''=d'$ or $b''=c'$ would cover a third side.
+\end{itemize}
+
+In case (ii), $G_2$ is simple, but $G_1$ has the two digons $a'b'$ and $c'd'$, so $N(G_1)=n-2$ and the bound of (i) does not apply. We argue as follows.
+\begin{itemize}
+\item Suppose $a''\sim b''$. Since $\{a'',b''\}\ne\{c',d'\}$, the edge $a''b''$ is simple in $G_1$, and it joins the outer neighbours of the digon $a'b'$. By the bound at the end of Step~1, applied to $H=G_1$, we get $h(G_1,e_1)\le F(N(G_1)-1)=F(n-3)$. With $h(G_2,e_2)\le F(n-4)$, Lemma~\ref{lem:5c} gives $h(G,e)\le F(n-3)+F(n-4)\le F(n)$. The case $c''\sim d''$ is the same.
+\item Otherwise, the end squares $a'b'ba$ and $d'c'cd$ are vertex-disjoint, so one of them, say $a'b'ba$, does not contain $e$. Its ports $a'',b'',c,d$ are distinct ($a''\ne b''$ as $G$ is triangle-free, and, for example, $a''=c$ would force $a'=c'$). Its side $ab$ is covered, since $c\sim d$. Its other sides are not: $a''\not\sim b''$, and $b''\sim c$ or $a''\sim d$ would force $b''=c'$ or $a''=d'$, which we have excluded. So $a'b'ba$ falls under (5c)(i).
+\end{itemize}
+
+It remains to prove the two transfer lemmas.
+
+\begin{lemma}\label{lem:5c}
+In the situation of (5c), let $e_i=e$ if $e$ is not a leg. If $e$ is the leg at $a$, let $e_1$ and $e_2$ be the added edges at $a'$ in $G_1$ and $G_2$ (namely $a'b'$ and $d'a'$); similarly for the other legs. Then $h(G,e)\le h(G_1,e_1)+h(G_2,e_2)$.
+\end{lemma}
+
+\begin{proof}
+A Hamilton cycle $C$ of $G$ uses two or four legs.
+\begin{itemize}
+\item If it uses exactly two, then $C\cap E(Q)$ is a Hamilton path of $Q$ between the two vertices whose legs are used. These vertices must be adjacent on $Q$, say $a$ and $b$, and the path $adcb$ is unique.
+\item If it uses four, then $C\cap E(Q)$ is one of the perfect matchings $\{ab,cd\}$ and $\{bc,da\}$.
+\end{itemize}
+Replace $C\cap(E(Q)\cup\text{legs})$ by the added edges joining the same pairs of ports. For example, a path $a'\cdots b'$ through $Q$ is replaced by $a'b'$ in $G_1$, and the pair of paths given by $\{ab,cd\}$ is replaced by $\{a'b',c'd'\}$ in $G_1$. Pairs of ports $\{b',c'\}$ and $\{d',a'\}$ go to $G_2$ in the same way.
+
+This gives a Hamilton cycle of $G_1$ or $G_2$.
+\begin{itemize}
+\item The map is injective, because each connection pattern has exactly one realisation inside $Q$.
+\item $C$ uses the leg at $a$ if and only if its image uses the added edge at $a'$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:5b}
+In the situation of (5b), let $e\notin E(Q)$, and define $(e_1,e_2)$ as follows:
+\begin{itemize}
+\item $(e,e)$ if $e$ is not a leg;
+\item $(wb',wb')$ if $e=bb'$, and $(wd',wd')$ if $e=dd'$;
+\item $(wb',wd')$ if $e\in\{aw,cw\}$.
+\end{itemize}
+Then $h(G,e)=h(G',e_1)+h(G',e_2)$.
+\end{lemma}
+
+\begin{proof}
+Let $R=\{a,b,c,d,w\}$. The edges leaving $R$ are $ww''$, $bb'$ and $dd'$. A Hamilton cycle crosses them exactly twice, so it meets $G[R]=Q+wa+wc$ in a Hamilton path of $G[R]$ between two of them.
+
+Each of the three pairs is realised by exactly two such paths:
+\begin{itemize}
+\item $\{bb',dd'\}$: $b'bawcdd'$ and $b'bcwadd'$;
+\item $\{ww'',dd'\}$: $w''wabcdd'$ and $w''wcbadd'$;
+\item $\{ww'',bb'\}$: $w''wadcbb'$ and $w''wcdabb'$.
+\end{itemize}
+In $G'$ the same three pairs are joined by the single paths $b'wd'$, $w''wd'$ and $w''wb'$.
+
+So each Hamilton cycle of $G'$ comes from exactly two Hamilton cycles of $G$. Reading off which of the six paths contain $e$ gives the statement. For example, the paths through $aw$ are both $\{bb',dd'\}$-paths, one $\{ww'',dd'\}$-path and one $\{ww'',bb'\}$-path. Therefore $h(G,aw)=h(G',wb')+h(G',wd')$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:multi}. \qed
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+Theorem~\ref{thm:main} is the special case of Theorem~\ref{thm:multi} for simple graphs. Theorem~\ref{thm:pm} enters only in Step~4. That step is exactly the case left open by the local reductions: graphs in which every $4$-cycle passes through $e$, such as the Heawood graph, where the bound is attained. \qed
+
+\section{Proof of Theorem~\ref{thm:total}}\label{sec:total}
+Write $E(m)$ for the maximum of $h$ over simple cubic graphs on $m$ vertices.
+
+\emph{Base cases.} Corollary~\ref{cor:total} gives $E(m)\le\lfloor\tfrac32 2^{\lfloor m/3\rfloor}\rfloor$, that is $3,6,6,12$ for $m=4,6,8,10$, and these values are attained (by $K_4$, $K_{3,3}$, the cube, and the $10$-cycle with chords $03,14,27,58,69$). A computer enumeration (Appendix~\ref{app:comp}) confirms them. As checks it also gives $E(12)=16$, $E(14)=24$, $E(16)=32$ and $E(18)=64$.
+
+\emph{Two consequences of Theorem~\ref{thm:multi}.}
+\begin{itemize}
+\item[(D)] Let $G$ be a cubic multigraph with a digon $uv$, and let $x$ be the third neighbour of $u$. Every Hamilton cycle uses $ux$, so $h(G)=h(G,ux)\le F(N)$. If the outer neighbours of $uv$ are adjacent and $G\ne D_4$, then $h(G)\le F(N-1)$ by the bound at the end of Step~1.
+\item[(2)] If $G$ is simple with a $2$-edge-cut, then every Hamilton cycle uses both cut edges, so $h(G)=h(G,f)\le F(n)$ for a cut edge $f$.
+\end{itemize}
+
+\emph{Induction.} Let $n\ge 12$. Put $U(m)=2^{m/3}$ for $m\ge 12$ or $m=8$, and $U(4)=3$, $U(6)=6$, $U(10)=12$. By induction $E(m)\le U(m)$ for $m<n$. Note that $U(m)\le 2^{(m+1)/3}$ for every even $m\ge 8$; the only case to check is $U(10)^3=1728\le 2^{11}$. We follow the steps of Section~\ref{sec:multi}; nothing is pinned, so in Step~5 any $4$-cycle may be used.
+\begin{itemize}
+\item \emph{Step~0.} If $G$ is disconnected or has a bridge, then $h=0$.
+\item \emph{Step~2.} By (2), $h\le F(n)\le 2^{n/3}$.
+\item \emph{Step~3.} The bijection gives $h(G)=h(G/T)\le U(n-2)\le 2^{(n-1)/3}$.
+\item \emph{Step~4 (girth at least five).} At any vertex $v$, $h(G)=\tfrac12\sum_{e\ni v}h(G,e)$, and $h(G,e)\le\pmat(G-e)\le 2^{(n-2)/3}$ by Theorem~\ref{thm:pm}. Hence $h(G)\le\tfrac32\,2^{(n-2)/3}<2^{n/3}$.
+\item \emph{Step~5b.} The unpinned form of Lemma~\ref{lem:5b} gives $h(G)=2h(G')$, with $G'$ simple on $n-4$ vertices. So $h\le 2U(n-4)\le 2^{n/3}$.
+\item \emph{Step~5c(i).} The injection of Lemma~\ref{lem:5c} gives $h(G)\le h(G_1)+h(G_2)$. Each $G_i$ has $n-4$ vertices and at most one digon, so $h(G_i)\le U(n-4)$ if it is simple, and $h(G_i)\le F(n-3)$ by (D) otherwise. Both bounds are at most $2^{(n-3)/3}$, so $h(G)\le 2^{n/3}$.
+\item \emph{Step~5c(ii).} As in Section~\ref{sec:multi}, either an end square falls under~(i), or $G_1$ has a digon whose outer neighbours are joined by a simple edge. In the second case $h(G_1)\le F(n-3)$ by (D), and $h(G)\le F(n-3)+U(n-4)\le 2^{n/3}$.
+\end{itemize}
+The six small graphs of Section~\ref{sec:multi}, among them $K_{3,3}$ of Step~5a, have fewer than $12$ vertices, so they do not occur. This proves $h(G)\le 2^{n/3}$. \qed
+
+\section{Listing the Hamilton cycles}\label{sec:alg}
+In~\cite{E}, Eppstein lists the Hamilton cycles of a cubic graph in time $O(2^{3n/8})$ and asks whether this bound is tight. Gebauer~\cite{G} improved the time to $O(1.276^n)$. The proof of Theorem~\ref{thm:multi} is constructive, and it gives the optimal exponent.
+
+\begin{corollary}\label{cor:alg}
+There is an absolute constant $c$ with the following property. For a cubic multigraph $G$ with $N=n+\#\text{digons}$ and an edge $e$, the Hamilton cycles through $e$ can be listed in time $O(n^c\,2^{N/3})$. In particular, all Hamilton cycles of an $n$-vertex cubic graph can be listed in time $O(n^c\,2^{n/3})$, which is optimal up to the polynomial factor.
+\end{corollary}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:multi} as a recursion.
+\begin{itemize}
+\item \emph{Each step is polynomial.} It finds a digon, a $2$-edge-cut, a triangle or a $4$-cycle, or certifies the hypothesis of Step~4, in polynomial time. It then passes to one or two smaller multigraphs with prescribed edges. Every Hamilton cycle of $G$ through $e$ is recovered from one of theirs in polynomial time, by the explicit correspondences of the proof; cycles that do not lift are discarded.
+\item \emph{Step~4.} Here the perfect matchings of $G-e$ are listed with polynomial delay, by branching on an edge and pruning branches without a perfect matching (Edmonds' algorithm). The complement of each matching is then tested. By Theorem~\ref{thm:pm} this costs $O(n^c\,2^{(n-2)/3})$.
+\item \emph{Counting leaves.} Let $L(G)$ be the number of leaves of the recursion tree. At a branching step the parameters satisfy $F(N_1)+F(N_2)\le F(N)$. At a $2$-edge-cut they satisfy $F(|X|)+F(|Y|)\le F(|X|)\,F(|Y|)\le F(n)$. In case (5c)(ii) with $a''\sim b''$ or $c''\sim d''$, $G_1$ is reduced at once by Step~1, to a multigraph with $N\le n-6$, and $F(n-6)+F(n-4)\le F(n)$. Exact reductions lower $N$. Hence the induction of Theorem~\ref{thm:multi} gives $L(G)=O(F(N))$.
+\item \emph{Total time.} The depth is at most $N$, and each node costs polynomial time.
+\end{itemize}
+For the second statement, fix a vertex with incident edges $e_1,e_2,e_3$. Every Hamilton cycle contains $e_1$ or $e_2$, so it suffices to list the cycles through $e_1$ and through $e_2$. The necklaces of Proposition~\ref{prop:lower} have $2^{n/3}$ Hamilton cycles, which shows optimality.
+\end{proof}
+
+\section{The exact maximum}\label{sec:exact}
+Write $E(n)$ for the maximum of $h$ over simple cubic graphs on $n$ vertices. In this section we prove that $E(n)=2^{\lfloor n/3\rfloor}$ for every even $n\ge16$ (Theorem~\ref{thm:exact}). An induction on $n$ reduces this to $3$-edge-connected graphs of girth at least five with $n=16$ or $n\equiv2\pmod 6$ (Theorem~\ref{thm:reduction}), and Section~\ref{sec:remaining} treats these graphs. The proof does not enumerate the cubic graphs of any order; the exhaustive computation of $E(n)$ for $n\le22$ in Appendix~\ref{app:comp} is an independent check.
+
+\begin{proposition}\label{prop:lower}
+For every even $n\ge8$, $E(n)\ge2^{\lfloor n/3\rfloor}$.
+\end{proposition}
+
+\begin{proof}
+Form a cyclic necklace of at least two beads, each a copy of $K_{3,3}-e$ or of $K_4-e$, joining the second end of each bead to the first end of the next.
+\begin{itemize}
+\item Consecutive connecting edges form $2$-edge-cuts. So every Hamilton cycle crosses each bead along a Hamilton path between its two ends.
+\item These beads have $4$ and $2$ such paths, respectively, so $h$ is the product of the bead counts.
+\item Taking $k$ copies of $K_{3,3}-e$, plus one copy of $K_4-e$ for $n\equiv4\pmod 6$ or two copies for $n\equiv2\pmod6$, gives $h=2^{\lfloor n/3\rfloor}$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+Let $G$ be a simple cubic graph and $uv$ an edge on no cycle of length at most $4$. Let $N(u)=\{v,a_1,a_2\}$ and $N(v)=\{u,b_1,b_2\}$. Then $G_1=G-\{u,v\}+a_1b_1+a_2b_2$ and $G_2=G-\{u,v\}+a_1b_2+a_2b_1$ are simple cubic graphs on $n-2$ vertices, and $h(G)\le h(G_1)+h(G_2)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Simplicity.} The vertices $a_i,b_j$ are distinct, and $a_i\not\sim b_j$ because $uv$ is on no $4$-cycle.
+
+\emph{Cycles through $uv$.} Such a cycle contains a path $a_iuvb_j$. Replacing this path by the edge $a_ib_j$ gives a Hamilton cycle of $G_1$ if $i=j$, and of $G_2$ otherwise.
+
+\emph{Cycles avoiding $uv$.} Such a cycle contains $a_1ua_2$ and $b_1vb_2$. Deleting $u$ and $v$ leaves two paths, joining $\{a_1,a_2\}$ to $\{b_1,b_2\}$.
+\begin{itemize}
+\item If they join $a_1$ to $b_2$ and $a_2$ to $b_1$, then adding the new edges of $G_1$ closes them into one Hamilton cycle.
+\item If they join $a_1$ to $b_1$ and $a_2$ to $b_2$, then the new edges of $G_2$ do.
+\end{itemize}
+
+\emph{Injectivity.} A cycle of the first kind maps to one using exactly one new edge, and a cycle of the second kind to one using both. The original cycle is recovered by reversing the replacement, so the map is injective.
+\end{proof}
+
+For even $n$, let $(\ast)_n$ denote the statement that every $3$-edge-connected cubic graph of girth at least five on $n$ vertices has at most $2^{\lfloor n/3\rfloor}$ Hamilton cycles. For $n\equiv2\pmod 6$ this bound is $2^{(n-2)/3}$.
+
+\begin{theorem}\label{thm:reduction}
+Let $n\ge16$ be even, and suppose that $E(m)\le 2^{\lfloor m/3\rfloor}$ for every even $m$ with $16\le m<n$. If $n=16$ or $n\equiv2\pmod 6$, suppose also that $(\ast)_n$ holds. Then $E(n)=2^{\lfloor n/3\rfloor}$.
+\end{theorem}
+
+\begin{proof}
+The lower bound is Proposition~\ref{prop:lower}. For the upper bound, let $G$ be a simple cubic graph on $n$ vertices, and write $F(m)=2^{\lfloor m/3\rfloor}$. We use the bound
+\[ E(m)\le 2^{\lfloor (m+1)/3\rfloor}\qquad\text{for every even $m$ with $12\le m<n$.} \tag{$\dagger$}\]
+For $m=12$ and $m=14$ it follows from Theorem~\ref{thm:total}, which gives $E(12)\le16$ and $E(14)\le25$, and for $m\ge16$ it is the hypothesis. (The bound $E(m)\le F(m)$ itself fails for $m=14$: the Heawood graph has $24$ Hamilton cycles.) We run the proof of Theorem~\ref{thm:total} with $(\dagger)$ in place of $E(m)\le U(m)$.
+\begin{itemize}
+\item \emph{Steps 2, 3 and 5b} give $h\le F(n)$, $h\le E(n-2)\le 2^{\lfloor (n-1)/3\rfloor}\le F(n)$ and $h\le 2E(n-4)\le 2F(n-3)=F(n)$.
+\item \emph{Step 5c.} In case (i), each $h(G_i)$ is at most $F(n-3)$: by $(\dagger)$ if $G_i$ is simple, and by (D) if it has a digon. In case (ii), either an end square falls under (i), or $h(G_1)\le F(n-3)$ by (D) and $h(G_2)\le E(n-4)\le F(n-3)$. Since $2F(n-3)=F(n)$, this gives $h\le F(n)$.
+\item \emph{Step 4 ($3$-edge-connected, girth at least five).} Let $n=3q+r$.
+\begin{itemize}
+\item If $r=0$, the bound $\tfrac32 2^{(n-2)/3}<2^q$ of Section~\ref{sec:total} suffices.
+\item If $r=1$ and $n\ge22$, then Lemma~\ref{lem:edge} at any edge gives $h\le2E(n-2)\le2\cdot2^{q-1}=F(n)$, since $n-2\ge20$.
+\item If $r=1$ and $n=16$, or if $r=2$, so that $n\equiv2\pmod6$, then $(\ast)_n$ applies.
+\end{itemize}
+\end{itemize}
+Steps 0, 1 and 5a and the six small graphs of Section~\ref{sec:multi} do not occur or give $h=0$.
+\end{proof}
+
+By induction on $n$, $E(n)=2^{\lfloor n/3\rfloor}$ for all $n\ge16$ if and only if $(\ast)_{16}$ holds and $(\ast)_n$ holds for all $n\equiv2\pmod 6$ with $n\ge20$. So a smallest counterexample to $E(n)=2^{\lfloor n/3\rfloor}$ ($n\ge16$) would be $3$-edge-connected, would have girth at least five, and would have $n=16$ or $n\equiv2\pmod 6$. Theorem~\ref{thm:total} and Proposition~\ref{prop:lower} already give $E(n)=2^{n/3}$ for all $n\equiv0\pmod 6$ with $n\ge12$.
+
+\begin{proposition}\label{prop:girth7}
+Let $H$ be a connected graph with maximum degree at most $3$, girth at least $7$ and a vertex of degree at most $2$. Suppose $H$ is none of the eight graphs $K_2$, $P_4$, $P_6$, $C_8$, $C_{10}$, the spider $S(1,2,2)$, $C_8$ with a pendant path of length $2$, and $\theta(3,5,5)$. Then $\pmat(H)\le 0.529\cdot2^{(e(H)-v(H)/2)/3}$. Consequently, every $3$-edge-connected cubic graph of girth at least $7$ on $n\ge16$ vertices has at most $2^{(n-2)/3}$ perfect matchings, and in particular at most $2^{(n-2)/3}$ Hamilton cycles.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+The proof of Theorem~\ref{thm:pm} goes through verbatim, with $0.529$ in place of $\alpha^{-1}$ and the eight graphs in place of $\{K_2,C_6,J\}$.
+\begin{itemize}
+\item Every case inequality holds when both children are good.
+\item When a child is bad, $H$ consists of a core and at most four exceptional components. These configurations, including those of Cases 1 and 3b, are enumerated by computer (Appendix~\ref{app:comp}). None has $\phi>0.529$ unless it has girth less than $7$ or is one of the eight graphs.
+\item For the consequence, write $\pmat(G)=\pmat(G-e)+\pmat(G-u-v)$. Since $0.529\,(\alpha+\alpha^{-2})<1$, this gives $\pmat(G)\le 0.529(\alpha^{n-1}+\alpha^{n-4})<\alpha^{n-2}$.\qedhere
+\end{itemize}
+\end{proof}
+
+Since $2^{(n-2)/3}\le2^{\lfloor n/3\rfloor}$, a smallest counterexample to $E(n)=2^{\lfloor n/3\rfloor}$ ($n\ge16$) would have girth exactly $5$ or $6$. At girths $5$ and $6$ the same threshold fails, as the exceptional graphs above $0.529$ already number $62$ on $14$ vertices at girth $6$. These girths are handled by a different expansion in Section~\ref{sec:remaining}.
+
+For girth $5$ and $6$ and $n\equiv2\pmod 6$, Theorem~\ref{thm:pm} alone gives only $h\le\tfrac32 2^{(n-2)/3}$ in $(\ast)_n$. A $3$-edge-cut whose attachment vertices are pairwise at distance at least $3$ on both sides does give $h\le2^{(n-2)/3}$. To see this, bound the Hamilton cycles through each edge at the contracted vertex of either side by $\pmat(\hat X-e)\le 2^{(|\hat X|-2)/3}$ (Theorem~\ref{thm:pm}), and use that a bilinear form on a product of polytopes is maximised at a pair of vertices. A simulated-annealing search over $3$-edge-connected girth-five cubic graphs found at most $0.75\cdot2^{\lfloor n/3\rfloor}$ Hamilton cycles for $20\le n\le32$. The best example we know at $n=26$ has $192$ Hamilton cycles: two copies of the Heawood graph minus a vertex, joined by three edges.
+
+\subsection{The remaining girths}\label{sec:remaining}
+We now prove $(\ast)_{16}$, and $(\ast)_n$ for $n\equiv2\pmod 6$ with $n\ge20$. This removes the hypothesis of Theorem~\ref{thm:reduction}. As in Section~\ref{sec:pm}, $\alpha=2^{1/3}$ and $\phi(H)=\alpha^{-(e(H)-v(H)/2)}\pmat(H)$.
+
+\begin{proposition}\label{prop:Bstar}
+There is a set $\mathcal E^\ast$ of $43$ graphs, each with at most $20$ vertices, with the following property. If $H$ is connected, has maximum degree at most $3$, girth at least $5$ and a vertex of degree at most $2$, and $H\notin\mathcal E^\ast$, then $\phi(H)\le\alpha^{-2}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Run the induction of Theorem~\ref{thm:pm} with $\alpha^{-2}$ in place of $\alpha^{-1}$.
+\begin{itemize}
+\item \emph{Good children.} Every case inequality holds when both children are good. Also $\phi(C_{10})=\alpha^{-2}$.
+\item \emph{Bad children.} The configurations with bad children are generated by computer from the exceptional graphs on at most $14$ vertices, which are found by exhaustive search. Each pass adds the new exceptional graphs found. The second pass adds none, so the resulting set of $43$ graphs is closed. The graphs $K_2$, $C_6$ and $C_8$ arise directly, in Case~1 and in the cycle case, and every other exceptional graph arises in this way from smaller ones. The proof uses only this closure property and these three graphs; the initial search just supplies the members early.
+\item \emph{Exact arithmetic.} All comparisons $\phi>\alpha^{-2}$ are made exactly, as $4\,\pmat^3>2^{e-v/2}$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:expansion}
+Let $G$ be cubic, and let $S$ be a proper subset of $V(G)$. Call a matching $\mu$ of $G[S]$, together with one leaving edge at each vertex of $L=S\setminus V(\mu)$, \emph{admissible} if the chosen leaving edges have distinct far ends and $G[S]-\mu$ is a forest. Let $W$ be the set of far ends of the chosen leaving edges. Then
+\[ h(G)\le\sum_{\text{admissible}}\pmat(G-S-W). \]
+\end{lemma}
+
+\begin{proof}
+The complement $M$ of a Hamilton cycle $C$ is a perfect matching. The edges of $M$ that meet $S$ form an admissible configuration. Indeed, they are disjoint, and a cycle in $G[S]-\mu$ would be a cycle contained in $C$, that is, $C$ itself, which also passes outside $S$. The rest of $M$ is a perfect matching of $G-S-W$, and $C$ is determined by the two parts.
+\end{proof}
+
+Write $X=G-S-W$. If the edges leaving $S$ end at distinct vertices and $W$ is independent, then $e(X)-v(X)/2=n+e(S)-\tfrac52|S|-\tfrac32|L|$.
+\begin{itemize}
+\item \emph{When the B${}^\ast$ bound applies.} In three cases Proposition~\ref{prop:Bstar} and Theorem~\ref{thm:pm} give
+\[ \pmat(X)\le\alpha^{-2}\alpha^{e(X)-v(X)/2}: \]
+  \begin{itemize}
+  \item some component of $X$ lies outside $\mathcal E^\ast$;
+  \item $X$ has two components, neither of which is $K_2$, $C_6$ or $J$;
+  \item $X$ has an odd component, so $\pmat(X)=0$.
+  \end{itemize}
+\item \emph{Excess.} Otherwise we call the configuration \emph{excess}.
+\item \emph{The factor.} If no configuration is excess, Lemma~\ref{lem:expansion} gives $h(G)\le \rho(S)\,2^{(n-2)/3}$, where
+\[ \rho(S)=\sum_{\text{admissible}}\alpha^{e(S)-\frac52|S|-\frac32|L|}. \]
+For a pentagon this is $\tfrac{15}{16}$, and for a hexagon it is exactly $1$.
+\end{itemize}
+
+\begin{theorem}\label{thm:exact}
+For every even $n\ge16$, the maximum number of Hamilton cycles in a cubic graph on $n$ vertices is exactly $2^{\lfloor n/3\rfloor}$.
+\end{theorem}
+
+\begin{proof}
+We use induction on even $n\ge16$. By Theorem~\ref{thm:reduction}, it suffices to prove $(\ast)_n$ for $n=16$ and for $n\equiv2\pmod 6$, assuming $E(m)\le 2^{\lfloor m/3\rfloor}$ for every even $m$ with $16\le m<n$. Let $G$ be a $3$-edge-connected cubic graph of girth at least five on $n$ vertices. For cubic graphs $3$-edge-connectivity implies $3$-connectivity, so $G$ is $3$-connected.
+
+\emph{The case $n=16$.} Let $uv$ be an edge. The complement of a Hamilton cycle is a perfect matching, so
+\[ h(G)\le\pmat(G)=\pmat(G-uv)+\pmat(G-u-v). \]
+The graphs $G-uv$ and $G-u-v$ are connected and satisfy the hypotheses of Proposition~\ref{prop:Bstar}, with $e-v/2$ equal to $15$ and $12$. We read off the following facts from the list of $\mathcal E^\ast$.
+\begin{itemize}
+\item Suppose $G-uv\notin\mathcal E^\ast$. Then $\pmat(G-uv)\le\lfloor\alpha^{13}\rfloor=20$ by Proposition~\ref{prop:Bstar}. Similarly $\pmat(G-u-v)\le\lfloor\alpha^{10}\rfloor=10$ if $G-u-v\notin\mathcal E^\ast$, and the two members of $\mathcal E^\ast$ with $14$ vertices and $19$ edges have $11$ and $12$ perfect matchings. So $\pmat(G)\le 20+12=32$.
+\item Suppose $G-uv\in\mathcal E^\ast$. The members with $16$ vertices and $23$ edges are three graphs, each with two vertices of degree $2$, at distance $1$, $3$ and $5$, respectively. An isomorphism from $G-uv$ maps $u$ and $v$ to these two vertices. As $G$ is simple and has no $4$-cycle, $G$ is the third graph plus an edge joining its two vertices of degree $2$. This is the M\"obius--Kantor graph $GP(8,3)$, which has $33$ perfect matchings. Its eight spokes form a perfect matching whose complement is two disjoint $8$-cycles, and so is not the complement of a Hamilton cycle. Hence $h(G)\le 32$. (In fact $h(GP(8,3))=6$.)
+\end{itemize}
+
+\emph{The case $n\equiv2\pmod 6$, $n\ge20$.} By Proposition~\ref{prop:girth7} we may assume that $G$ has girth $5$ or $6$. Let $C$ be a shortest cycle.
+\begin{itemize}
+\item \emph{Girth $5$, two ports adjacent.} Two ports $p_i\sim p_{i+2}$ give a second $5$-cycle through $v_iv_{i+1}v_{i+2}$. Lemma~\ref{lem:edge} at $v_iv_{i+1}$ produces two graphs, each containing a triangle. At girth five the outer neighbours of each of these triangles are distinct, so contracting it leaves a simple cubic graph on $n-4$ vertices with the same number of Hamilton cycles. Hence $h(G)\le2E(n-4)\le 2^{(n-2)/3}$, by induction, since $n-4\ge16$.
+\item \emph{Girth $5$, no adjacent ports.} The pentagon expansion gives $h\le\tfrac{15}{16}2^{(n-2)/3}$.
+\item \emph{Girth $6$, no adjacent opposite ports.} The only possible adjacency between ports is between opposite ones. Without it, the hexagon expansion gives $h\le2^{(n-2)/3}$.
+\item \emph{Girth $6$, two opposite ports adjacent.} We expand around the union $\theta$ of the two hexagons. For each of the $64$ admissible adjacency patterns among its six outside vertices we computed the factor exactly, with the correction $\alpha^{e(W)}$. It is at most $1$, except for one pattern, which closes up into the Heawood graph.
+\item \emph{Excess configurations.} Here every component of $X$ lies in $\mathcal E^\ast$, so each has at most $20$ vertices. There are at most two components. Since $G$ is $3$-edge-connected, each component meets the frame $S\cup W$ in at least three edges. By parity it meets it in at least four. The frame sends at most $d\le10$ edges into $X$.
+
+If two components occur, one of them is $K_2$, $C_6$ or $J$. The frame has at most $12$ vertices, every member of $\mathcal E^\ast$ has at most $20$, and $K_2$, $C_6$ and $J$ have at most $8$. So excess occurs only for $n\le12+20+8=40$, that is, for $n\in\{20,26,32,38\}$. For $n\ge26$ the frames with $d=6$ can be omitted: pentagon $|L|=1$, and hexagon and $\theta$ with $|L|=0$. A single component there would be a member of $\mathcal E^\ast$ with (order, deficiency) $=(20,6)$ or $(18,6)$. No such member exists; the $20$-vertex member has deficiency $10$. For $n=20$ all frames occur, with children of at most $14$ vertices.
+
+We generated all graphs $G$ with an excess configuration by gluing each frame to such components in every way. For each glued graph we computed the right-hand side of Lemma~\ref{lem:expansion} for the frame, with the exact numbers of perfect matchings of the children. For $n\in\{26,32,38\}$ there are $661{,}764$ glued graphs, and the sum is at most $\tfrac34\cdot2^{(n-2)/3}$. For $n=20$ there are $13{,}576$ glued graphs, and the sum is at most $64=2^{(20-2)/3}$, with equality for the hexagon frame with $|L|=0$. So $h(G)\le2^{(n-2)/3}$, and no Hamilton cycles need to be counted. (Attachment edges are ordered, and the graphs are counted after filtering. As a cross-check, direct counts give $h\le\tfrac34\cdot2^{(n-2)/3}$ for all these graphs, and an independent re-implementation found the same maximum $\tfrac34$ on $147{,}206$ distinct $3$-edge-connected glued graphs with $n\ge26$.)
+\end{itemize}
+Hence $(\ast)_n$ holds for $n=16$ and for all $n\equiv2\pmod 6$ with $n\ge20$, and Theorem~\ref{thm:reduction} completes the induction.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+Theorems~\ref{thm:main}, \ref{thm:total}, \ref{thm:pm} and~\ref{thm:exact}, Corollary~\ref{cor:total} and the maxima $E(4),\dots,E(14)=3,6,6,12,16,24$ have been formalized in Lean~4 (v4.19.0) with Mathlib; see the ancillary files. So has Theorem~\ref{thm:multi}, for multigraphs given by edge multiplicities. The formalization has $80$ modules (about $29{,}400$ lines).
+
+The formal statements say the following. A graph is a Mathlib \texttt{SimpleGraph} on a finite type with $n$ elements, and it is cubic if every vertex has exactly three neighbours. A Hamilton cycle is a set $C$ of edges such that every vertex lies on exactly two edges of $C$ and the edges of $C$ form a connected graph on all vertices; $h(G,e)$ and $h(G)$ count these sets. A separate theorem shows that these are exactly the edge sets of Mathlib's Hamiltonian cycles (closed walks $p$ with \texttt{p.IsHamiltonianCycle}), and every result about simple cubic graphs is also proved in that form.
+\begin{itemize}
+\item For every cubic $G$ and every edge $e$, $h(G,e)\le2^{\lfloor n/3\rfloor}$ (Theorem~\ref{thm:main}).
+\item For every cubic $G$ with $n\notin\{4,6,10\}$, $h(G)^3\le 2^n$; the maxima for $n=4,6,10$ are $3$, $6$ and $12$; and for every $n\equiv0\pmod 6$ with $n\ge12$ some cubic graph has $h(G)^3=2^n$ (Theorem~\ref{thm:total}).
+\item For every even $n\ge16$, every cubic graph on $n$ vertices has $h(G)\le2^{\lfloor n/3\rfloor}$, and some cubic graph on $n$ vertices has $h(G)=2^{\lfloor n/3\rfloor}$ (Theorem~\ref{thm:exact}).
+\end{itemize}
+The forms with cubes are proved equivalent to the real-exponent forms. Theorem~\ref{thm:pm} is stated with Mathlib's girth, and its count of perfect matchings is proved equal to the number of Mathlib's perfect matchings.
+
+The proofs contain no unproved steps. Besides Lean's standard axioms they use only the axiom \texttt{Lean.ofReduceBool}, which enters through $24$ finite checks evaluated by \texttt{native\_decide}: $6$ for Theorem~\ref{thm:pm} (the families of Lemma~\ref{lem:families}), $9$ for Proposition~\ref{prop:girth7}, $5$ for Proposition~\ref{prop:Bstar}, and $4$ gluing checks for Theorem~\ref{thm:exact}. Together they take about $9$ minutes. The closure checks run over the bad-child configurations through interface vectors, as in Appendix~\ref{app:comp}: $934$, $16{,}692$ and $5{,}684{,}667$ combinations. Each configuration above the threshold is rebuilt inside the check, which finds a short cycle in it or an isomorphism to a member; only the verification of that cycle or isomorphism enters the proof, so no certificates are stored. The gluing checks run over the excess configurations of Theorem~\ref{thm:exact} up to the symmetries of the frame, with every possible set of edges inside $W$, and they evaluate the right-hand side of Lemma~\ref{lem:expansion} with exact children: $137{,}638$ gluings for $n\ge26$ and $7{,}432$ for $n=20$. Python programs among the ancillary files enumerate exactly what these checks enumerate, in the same order, and reproduce these counts.
+
+The formalization follows the proofs above. It enumerates no family of all cubic graphs of a given order: Theorem~\ref{thm:multi} meets only the six small graphs of Section~\ref{sec:multi}, and the cases $16\le n\le22$ of Theorem~\ref{thm:exact} are proved as in Section~\ref{sec:exact}, with $n=16$ by Proposition~\ref{prop:Bstar} and the graph $GP(8,3)$. The formalization found no error affecting the results. The statement of Lemma~\ref{lem:expansion} needed the hypothesis $S\ne V(G)$, which all of its applications satisfy. The formalization also led to several simplifications that are now part of the text: the ladder-free case (5c)(ii), the facts (D) and (2) of Section~\ref{sec:total}, the bound $(\dagger)$ that lets the induction of Theorem~\ref{thm:reduction} start at $n=16$, Lemma~\ref{lem:expansion} without a hypothesis on the leaving edges, simple graphs in the case of adjacent pentagon ports, and gluing checks that count no Hamilton cycles.
+
+\section{Concluding remarks}
+\begin{itemize}
+\item Theorem~\ref{thm:exact} shows that the maximum is exactly $2^{\lfloor n/3\rfloor}$ for all $n\ge 16$; the Heawood graph ($n=14$) is the last exception. Exhaustive computation confirms the maxima $16, 24, 32, 64, 64, 128$ for $n=12,14,\dots,22$.
+\item The constant $\alpha^{-1}$ in Theorem~\ref{thm:pm} is best possible, as $P_4$, $C_8$ and the Heawood graph minus an edge show.
+\end{itemize}
+
+\appendix
+\section{Computations}\label{app:comp}
+All programs are included as ancillary files with the arXiv version of this paper (see the \texttt{README.md} file there), and are also available from the author on request. They are written in Python (with \texttt{networkx}) and C. The ancillary files also contain the Lean formalization of Section~\ref{sec:lean} (directory \texttt{lean/}) and the Python programs that reproduce the counts of its finite checks (directory \texttt{lean\_support/}).
+
+\begin{enumerate}
+\item \emph{Lemma~\ref{lem:families}.} For each row of Table~\ref{tab:families}, the program does the following.
+\begin{itemize}
+\item It takes every multiset of at most $\sum_v s_v$ components from $\{K_2,C_6,J\}$, and every assignment of the attachment edges to component vertices. There is no isomorphism reduction.
+\item It discards graphs that are not simple, not connected, have a vertex of degree above $3$, or have a cycle of length $3$ or $4$.
+\item It computes $\phi$ exactly.
+\end{itemize}
+In total there are 394{,}210 graphs, and no violation occurs. Perfect matchings are counted by a memoised recursion and, independently, by a bitmask recursion; the counts agree.
+\item \emph{Small multigraphs (cross-check).} We enumerated all labelled cubic multigraphs with at most $8$ vertices (multiplicities at most $2$, no loops) and checked $h(G,e)\le F(N(G))$ for every edge. There are 2{,}068{,}662 checks, and no violation occurs. The proof of Theorem~\ref{thm:multi} needs only the six small graphs listed there.
+\item \emph{Independent exhaustive check of Theorem~\ref{thm:main} for $n\le 20$.} Every pair $(G,e)$ with $h(G,e)\ge1$ arises from a Hamilton cycle through $e$, relabelled as $0,1,\dots,n-1$ with $e=01$, together with a perfect matching of chords. A separate C program enumerates all chord matchings and counts the Hamilton cycles through $01$; in the simple case, chords between cyclically consecutive vertices are excluded. For $n=20$ there are $222{,}304{,}897$ chord diagrams, and there is no violation; the maximum $h=64=2^{\lfloor 20/3\rfloor}$ is attained. Allowing chords between consecutive vertices, which create digons, the same program confirms Theorem~\ref{thm:multi} for all $n\le18$, with $34{,}459{,}425$ diagrams at $n=18$.
+\item \emph{Cross-checks.}
+\begin{itemize}
+\item Theorem~\ref{thm:pm} was verified by brute force for all graphs in $\cG$ with at most $16$ vertices; only $K_2$, $C_6$ and $J$ exceed $\alpha^{-1}$.
+\item An executable version of the reductions of Section~\ref{sec:multi} was stress-tested on random cubic graphs rich in $4$-cycles, ladders and $K_{3,3}-e$ gadgets. Every inequality held and the reductions never got stuck.
+\item Hamilton cycles through every edge were counted directly in random cubic graphs and in the Petersen, Heawood, M\"obius--Kantor, Pappus, Desargues and dodecahedron graphs, and in the generalized Petersen graph $GP(7,2)$.
+\end{itemize}
+\end{enumerate}
+
+\paragraph{Girth seven (Proposition~\ref{prop:girth7}).} A Python program generates all connected graphs with maximum degree at most $3$ and girth at least $7$ on at most $16$ vertices (isomorphism-reduced). Among those with a vertex of degree at most $2$, exactly the eight listed graphs have $\phi>0.529$; none on $14$ or $16$ vertices has $\phi>0.5$. A second program checks the bad-child configurations of every case. It computes $\pmat(H)=\sum_U \pmat(\mathrm{core}-C_U)\prod_b\pmat(X_b-W_b(U))$ exactly, summing over the sets $U$ of stub edges in the matching, and rebuilds every configuration with $\phi>0.529$. All of these have girth less than $7$ or are among the eight graphs. As validation, the same program reproduces Lemma~\ref{lem:families} at girth five, and it rediscovers $\theta(3,5,5)$ when that graph is removed from the exceptional list.
+
+\paragraph{Proposition~\ref{prop:Bstar} and Theorem~\ref{thm:exact}.} The exceptional graphs of Proposition~\ref{prop:Bstar} with at most $14$ vertices ($26$ graphs) were found by exhaustive generation. The closure program adds every new exceptional graph arising from a bad child. It uses exact integer interface vectors and rebuilds each candidate explicitly. It found $17$ more graphs, on $16$, $18$ and $20$ vertices, and then no more. As an independent check, exhaustive generation of all $343{,}179$ connected subcubic graphs of girth at least five on $16$ vertices yields exactly $10$ graphs with $\phi>\alpha^{-2}$. These are, up to isomorphism, the $10$ such graphs found by the closure. The expansion factors were computed exactly from the local structures. The final check enumerates all gluings of the $67$ frames (pentagon, hexagon and $\theta$, with all admissible configurations and internal adjacencies) to at most two graphs of $\mathcal E^\ast$ whose deficiencies match: $661{,}764$ glued graphs. For each of them the program \texttt{lean\_support/e6\_mirror.py} computes the right-hand side of Lemma~\ref{lem:expansion} with exact children; its largest ratio to $2^{(n-2)/3}$ is $\tfrac34$, at $n=26$. Counting Hamilton cycles with a C program gives the same largest ratio $h/2^{(n-2)/3}=\tfrac34$. For $n=20$, a program of the same design glues all $70$ frames (the $67$ above and the $3$ frames with $d=6$), in $94$ frame--component combinations, to members of $\mathcal E^\ast$ with at most $14$ vertices. This gives $13{,}576$ glued graphs, $306$ of them up to isomorphism, all $3$-edge-connected. The largest right-hand side is $64$, and the largest $h$ is $48$.
+
+\paragraph{Total counts (Theorem~\ref{thm:total}).} Every Hamiltonian cubic graph is a cycle $0,\dots,n-1$ plus a perfect matching of chords, none joining cycle neighbours. A C program enumerates all such chord diagrams for $n\le 18$; there are $11{,}588{,}884$ of them for $n=18$. For each diagram it counts all Hamilton cycles by depth-first search from vertex $0$, with dead-end pruning, and it records the maximum. The counter agrees with brute-force enumeration of the cycles of the graph (via \texttt{networkx}) on $300$ random diagrams with $8\le n\le14$. The maxima for $n=4,6,\dots,18$ are $3,6,6,12,16,24,32,64$. The program of the next paragraph confirms these values, with two independent Hamilton-cycle counts.
+
+\paragraph{Independent check: $E(n)$ for $n\le22$.} These values are computed by the ancillary program \texttt{review/hc\_exhaustive.c}, which a referee wrote independently of the program above. They agree with Theorems~\ref{thm:total} and~\ref{thm:exact}, whose proofs do not use them.
+
+\emph{Enumeration.} For each $s=2,\dots,n/2$ the program generates the chord diagrams that contain the chord $\{0,s\}$ and have all chords of cyclic length at least $s$. The lexicographically least diagram of every dihedral orbit has this form, with $s$ the least chord length in the orbit. A generated diagram is kept if none of its $2n-1$ non-trivial dihedral images is lexicographically smaller; the number of non-trivial images equal to it, plus one, is its stabiliser order.
+
+\emph{Completeness.} The orbit sizes $2n/|\mathrm{Stab}|$ of the kept diagrams add up to the number of perfect matchings of $K_n$ avoiding the $n$ cycle edges (sequence A003436 of~\cite{OEIS}). We computed this number independently, by inclusion--exclusion over the matchings of the cycle and by a transfer recursion along the cycle: it is $11{,}588{,}884$, $222{,}304{,}897$ and $4{,}704{,}612{,}119$ for $n=18,20,22$. The numbers of kept diagrams, $326{,}115$, $5{,}578{,}431$ and $107{,}026{,}037$, also equal the numbers of dihedral orbits given by Burnside's lemma.
+
+\emph{Two counts.} (A) Since $G$ is cubic, the complements of its Hamilton cycles are exactly the perfect matchings $M$ for which $G-M$ is connected; the program lists the perfect matchings and tests this. (B) For each pair of edges at vertex $0$, a depth-first search counts the Hamilton paths that leave $0$ along the first edge and return along the second, so that each Hamilton cycle is counted once. Both counts were run on every kept diagram for $n\le20$, and they agree on all of them. For $n=22$ only (A) was run.
+
+\emph{Results.} The maxima for $n=4,6,\dots,22$ are $3,6,6,12,16,24,32,64,64,128$. For $n=20$ and $n=22$ they are attained by necklaces of Proposition~\ref{prop:lower}, whose Hamilton cycles we recounted separately. The runs for $n=20$ and $n=22$ were split into $12$ and $11$ jobs. The ancillary file \texttt{review/hc\_exhaustive\_runs.txt} lists the job outputs with their totals, and \texttt{review/base\_cases\_audit.py} rechecks them.
+
+\paragraph{Clean-room re-verification (30 November 2026).} A second, independent implementation was written from this text alone, without access to the programs above. It confirmed:
+\begin{itemize}
+\item Theorem~\ref{thm:pm} by exhaustive generation of all connected subcubic graphs of girth at least five through $20$ vertices ($113{,}228{,}666$ graphs on $20$ vertices); only $K_2$, $C_6$ and $J$ exceed $\alpha^{-1}$;
+\item the $43$ graphs of Proposition~\ref{prop:Bstar}: the closure is stable and nothing lies above $20$ vertices;
+\item the eight graphs of Proposition~\ref{prop:girth7};
+\item every case inequality, in exact arithmetic in $\mathbb Q(2^{1/3})$;
+\item $E(n)$ for all $n\le18$ by exhaustive generation, and $E(20)=64$, $E(22)=128$;
+\item the maximum $\tfrac34$ in the final gluing check.
+\end{itemize}
+It also identified the missing component bound in the excess case, which is now included.
+
+\section*{Acknowledgements}
+This work was carried out with substantial assistance from an AI system (Claude, by Anthropic), which developed the arguments and wrote the verification programs.
+
+\begin{thebibliography}{9}
+\bibitem{ABW} I.~Ara\'ujo, J.~Balogh and Y.~Wang, Maximum determinant and permanent of sparse $0$-$1$ matrices, \emph{Linear Algebra Appl.} \textbf{645} (2022); arXiv:2011.01892.
+\bibitem{E} D.~Eppstein, The traveling salesman problem for cubic graphs, \emph{J. Graph Algorithms Appl.} \textbf{11} (2007), 61--81; arXiv:cs/0302030.
+\bibitem{E2} D.~Eppstein, Cubic salespeople revisited, blog post, 28 April 2026, \url{https://11011110.github.io/blog/2026/04/28/cubic-salespeople-revisited.html}.
+\bibitem{G} H.~Gebauer, Enumerating all Hamilton cycles and bounding the number of Hamilton cycles in 3-regular graphs, \emph{Electron. J. Combin.} \textbf{18} (2011), P132, doi:10.37236/619.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A003436, \url{https://oeis.org/A003436}.
+\end{thebibliography}
+
+\end{document}

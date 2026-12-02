@@ -1,0 +1,19 @@
+<workspace>/.runs/efx/venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+order 2: 1 graphs (0s)
+order 3: 1 graphs (0s)
+order 4: 2 graphs (0s)
+order 5: 3 graphs (0s)
+order 6: 6 graphs (0s)
+order 7: 12 graphs (0s)
+order 8: 29 graphs (0s)
+order 9: 69 graphs (0s)
+order 10: 201 graphs (4s)
+order 11: 574 graphs (6s)
+order 12: 1887 graphs (17s)
+order 13: 6339 graphs (2013s)
+order 14: 23093 graphs (10860s)
+order 15: 86846 graphs (25068s)
+order 16: 343179 graphs (30048s)
+exhaustive order-16 exceptions: 10; closure order-16 members: 10; matched 10/10 and 10/10
+exit 0

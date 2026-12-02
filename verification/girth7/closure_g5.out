@@ -1,0 +1,82 @@
+<workspace>/.runs/efx/venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+  seeds: order 2: 1 graphs, exceptions so far 1 (0s)
+  seeds: order 3: 1 graphs, exceptions so far 1 (0s)
+  seeds: order 4: 2 graphs, exceptions so far 2 (0s)
+  seeds: order 5: 3 graphs, exceptions so far 2 (0s)
+  seeds: order 6: 6 graphs, exceptions so far 3 (0s)
+  seeds: order 7: 12 graphs, exceptions so far 3 (0s)
+  seeds: order 8: 29 graphs, exceptions so far 6 (0s)
+  seeds: order 9: 69 graphs, exceptions so far 6 (0s)
+  seeds: order 10: 201 graphs, exceptions so far 10 (1s)
+  seeds: order 11: 574 graphs, exceptions so far 10 (3s)
+  seeds: order 12: 1887 graphs, exceptions so far 17 (14s)
+  seeds: order 13: 6339 graphs, exceptions so far 17 (61s)
+  seeds: order 14: 23093 graphs, exceptions so far 26 (281s)
+seed exceptional set: 26 graphs, sizes [2, 4, 6, 8, 8, 8, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 14, 14, 14, 14, 14, 14, 14, 14, 14]
+round 1: |E| = 26, checking configurations with a component of index >= 0
+   case1 d(w)=2: 26 configs, 3 above threshold, 0 spurious, 0 new (0s)
+   case1 d(w)=3: 765 configs, 0 above threshold, 0 spurious, 0 new (0s)
+   case2: 24263 configs, 164 above threshold, 1840 spurious, 96 new (1s)
+   case3a H-x1-x2: 711 configs, 35 above threshold, 158 spurious, 28 new (0s)
+   case3a H-yx1x2z: 901276 configs, 233 above threshold, 1360 spurious, 920 new (17s)
+   case3b H-x1x2x3z: 24263 configs, 12 above threshold, 92 spurious, 0 new (0s)
+   case3b H-yx1x2x3: 24263 configs, 12 above threshold, 92 spurious, 0 new (0s)
+   case3c H-x1..x4: 739 configs, 7 above threshold, 0 spurious, 8 new (0s)
+   case3c H-yx1x2x3: 3609 configs, 13 above threshold, 10 spurious, 0 new (0s)
+round 1: 17 genuinely new exceptions added; sizes [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 18, 18, 18, 18, 18, 18, 20] (301s)
+round 2: |E| = 43, checking configurations with a component of index >= 26
+   case1 d(w)=2: 17 configs, 0 above threshold, 0 spurious, 0 new (0s)
+   case1 d(w)=3: 1244 configs, 0 above threshold, 0 spurious, 0 new (0s)
+   case2: 74952 configs, 28 above threshold, 136 spurious, 0 new (1s)
+   case3a H-x1-x2: 1210 configs, 23 above threshold, 82 spurious, 0 new (0s)
+   case3a H-yx1x2z: 4570097 configs, 12 above threshold, 40 spurious, 0 new (96s)
+   case3b H-x1x2x3z: 74952 configs, 0 above threshold, 0 spurious, 0 new (1s)
+   case3b H-yx1x2x3: 74952 configs, 0 above threshold, 0 spurious, 0 new (1s)
+   case3c H-x1..x4: 1227 configs, 0 above threshold, 0 spurious, 0 new (0s)
+   case3c H-yx1x2x3: 5316 configs, 0 above threshold, 0 spurious, 0 new (0s)
+round 2: 0 genuinely new exceptions added; sizes [] (401s)
+FINAL exceptional set size 43 max order 20
+  n=2 e=1 pm=1 phi=1.0000 degs=[1, 1]
+  n=4 e=3 pm=1 phi=0.7937 degs=[1, 1, 2, 2]
+  n=6 e=6 pm=2 phi=1.0000 degs=[2, 2, 2, 2, 2, 2]
+  n=8 e=8 pm=2 phi=0.7937 degs=[1, 2, 2, 2, 2, 2, 2, 3]
+  n=8 e=8 pm=2 phi=0.7937 degs=[2, 2, 2, 2, 2, 2, 2, 2]
+  n=8 e=9 pm=3 phi=0.9449 degs=[2, 2, 2, 2, 2, 2, 3, 3]
+  n=10 e=11 pm=3 phi=0.7500 degs=[1, 2, 2, 2, 2, 2, 2, 3, 3, 3]
+  n=10 e=11 pm=3 phi=0.7500 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3]
+  n=10 e=11 pm=3 phi=0.7500 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3]
+  n=10 e=12 pm=4 phi=0.7937 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+  n=12 e=13 pm=4 phi=0.7937 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3]
+  n=12 e=14 pm=5 phi=0.7875 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+  n=12 e=14 pm=5 phi=0.7875 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+  n=12 e=15 pm=6 phi=0.7500 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  n=12 e=15 pm=6 phi=0.7500 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  n=12 e=16 pm=8 phi=0.7937 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=12 e=16 pm=7 phi=0.6945 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=14 e=16 pm=6 phi=0.7500 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]
+  n=14 e=17 pm=8 phi=0.7937 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  n=14 e=17 pm=7 phi=0.6945 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  n=14 e=17 pm=7 phi=0.6945 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  n=14 e=18 pm=9 phi=0.7087 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=14 e=18 pm=9 phi=0.7087 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=14 e=19 pm=11 phi=0.6875 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=14 e=19 pm=12 phi=0.7500 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=14 e=20 pm=16 phi=0.7937 degs=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=19 pm=9 phi=0.7087 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
+  n=16 e=20 pm=11 phi=0.6875 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=21 pm=13 phi=0.6449 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=21 pm=13 phi=0.6449 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=21 pm=13 phi=0.6449 degs=[2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=22 pm=17 phi=0.6693 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=22 pm=18 phi=0.7087 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=23 pm=22 phi=0.6875 degs=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=23 pm=22 phi=0.6875 degs=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=16 e=23 pm=24 phi=0.7500 degs=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=18 e=22 pm=13 phi=0.6449 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=18 e=22 pm=13 phi=0.6449 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=18 e=22 pm=13 phi=0.6449 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=18 e=25 pm=26 phi=0.6449 degs=[2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=18 e=26 pm=33 phi=0.6496 degs=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=18 e=26 pm=34 phi=0.6693 degs=[2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  n=20 e=25 pm=21 phi=0.6562 degs=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]

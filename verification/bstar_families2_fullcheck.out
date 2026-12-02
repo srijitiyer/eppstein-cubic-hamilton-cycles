@@ -1,0 +1,6 @@
+F3   core {x,y1}: x deg 2, y1 deg 3: 8880 graphs (no reduction), max phi = 0.7500 at ('C6', 'K2'), violations 0  (2s)
+F4a1 core {x1,x2}: 314 graphs (no reduction), max phi = 0.9449 at ('C6',), violations 0  (0s)
+F4c-A core {x1..x4}: 336 graphs (no reduction), max phi = 1.0000 at ('K2',), violations 0  (0s)
+F4c-B core {y,x1,x2,x3}: 9776 graphs (no reduction), max phi = 0.7937 at ('K2', 'K2'), violations 0  (2s)
+F4a2 core {y,x1,x2,z}: 374904 graphs (no reduction), max phi = 0.9449 at ('K2', 'K2'), violations 0  (121s)
+TOTAL violations: 0

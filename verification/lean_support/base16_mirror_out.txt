@@ -1,0 +1,9 @@
+B* bounds: max p with 4p^3 <= 2^15: 20 ; with 4p^3 <= 2^12: 10
+members of order 16 with 23 edges: [27, 28, 34]
+  member 27: pm = 22, degree-<3 vertices [0, 11], distance between them 5
+  member 28: pm = 22, degree-<3 vertices [0, 8], distance between them 3
+  member 34: pm = 24, degree-<3 vertices [0, 1], distance between them 1
+members of order 14 with 19 edges: [20, 21]
+  member 20: pm = 11, degree-<3 vertices [7, 9, 10, 11]
+  member 21: pm = 12, degree-<3 vertices [6, 9, 10, 11]
+Moebius-Kantor (member 27 + 0-11): pm = 33  h = 6  spokes a perfect matching: True; cut edges of K = spokes: True ; complement edges crossing K: 0

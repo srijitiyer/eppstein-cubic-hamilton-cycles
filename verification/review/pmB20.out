@@ -1,0 +1,2 @@
+n=20 diagrams(orbit reps)=111180832 with girth(G-e)>=5: 3032280  violations=0  tight(pm=2^((n-2)/3))=0  best ratio=0.7188 (pm=46) mate: 3 18 9 0 13 16 11 14 19 2 15 6 17 4 7 10 5 12 1 8
+./pmB 20  15.85s user 0.08s system 99% cpu 15.954 total

@@ -1,0 +1,7 @@
+Fam2    m=3 glTerms=3 combos=82  flagged=5  frames=64  spurious=64  certified=0  VIOLATION=0  (0.0s)
+Fam3a1  m=2 glTerms=2 combos=10  flagged=2  frames=24  spurious=18  certified=6  VIOLATION=0  (0.0s)
+Fam3a2  m=4 glTerms=5 combos=809  flagged=8  frames=108  spurious=100  certified=8  VIOLATION=0  (0.0s)
+Fam3c1  m=2 glTerms=2 combos=12  flagged=0  frames=0  spurious=0  certified=0  VIOLATION=0  (0.0s)
+Fam3c2  m=3 glTerms=3 combos=21  flagged=0  frames=0  spurious=0  certified=0  VIOLATION=0  (0.0s)
+MODE B: 3 members, girth >= 5
+TOTAL combos=934  flagged=15  frames=196  spurious=182  certified=14  VIOLATION=0  (0.0s)

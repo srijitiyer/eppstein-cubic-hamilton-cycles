@@ -1,0 +1,385 @@
+=== Eppstein.eppsteinConjecture
+  closure size: 20141 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.theoremM
+  closure size: 19135 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.perfectMatchingBound
+  closure size: 18681 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.totalCountBound
+  closure size: 20777 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.smallMaxima
+  closure size: 20794 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.totalCountCorollary
+  closure size: 20237 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.theoremC
+  closure size: 20286 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.exactMaximum
+  closure size: 22425 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.hcCount_le_exact
+  closure size: 22093 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.eppstein_main
+  closure size: 22583 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.eppstein_all
+  closure size: 22801 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.theoremE
+  closure size: 22587 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.corollaryTotal
+  closure size: 20798 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.eppsteinConjecture_walk
+  closure size: 21259 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.totalCountCorollary_walk
+  closure size: 21336 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.totalCountBound_walk
+  closure size: 21866 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.smallMaxima_walk
+  closure size: 21884 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.exactMaximum_walk
+  closure size: 23524 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.theoremE_walk
+  closure size: 23666 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.eppstein_main_walk
+  closure size: 23674 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.eppsteinConjecture_mathlib
+  closure size: 21262 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.hcCount_le_exact_mathlib
+  closure size: 23197 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 24
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.perfectMatchingBound_mathlib
+  closure size: 18750 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.isHamCycle_iff_walk
+  closure size: 7078 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 0
+=== Eppstein.hcCount_eq_walkHcCount
+  closure size: 7081 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 0
+=== Eppstein.hcThrough_eq_walkHcThrough
+  closure size: 7081 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 0
+=== Eppstein.pmCount_eq_card_isPerfectMatching
+  closure size: 5503 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 0
+=== Eppstein.isCubic_iff_regular
+  closure size: 5067 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 0
+=== Eppstein.theoremB
+  closure size: 17468 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.thmD5
+  closure size: 17502 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 9
+    EppsteinClosureD5 (9): #[Eppstein.Cl.checkD5_fam1a._proof_1, Eppstein.Cl.checkD5_fam1b._proof_1, Eppstein.Cl.checkD5_fam2._proof_1, Eppstein.Cl.checkD5_fam3a1._proof_1, Eppstein.Cl.checkD5_fam3a2._proof_1, Eppstein.Cl.checkD5_fam3b._proof_1, Eppstein.Cl.checkD5_fam3c1._proof_1, Eppstein.Cl.checkD5_fam3c2._proof_1, Eppstein.Cl.membersD5_ok._proof_1]
+=== Eppstein.thmBStar
+  closure size: 17494 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 5
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+=== Eppstein.consequenceB'
+  closure size: 17553 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 6
+    EppsteinClosureB (6): #[Eppstein.Cl.checkB_fam2._proof_1, Eppstein.Cl.checkB_fam3a1._proof_1, Eppstein.Cl.checkB_fam3a2._proof_1, Eppstein.Cl.checkB_fam3c1._proof_1, Eppstein.Cl.checkB_fam3c2._proof_1, Eppstein.Cl.membersB_ok._proof_1]
+=== Eppstein.excessBound
+  closure size: 7641 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 4
+    EppsteinClosureE6a (1): #[Eppstein.XS.checkE6a._proof_1]
+    EppsteinClosureE6b (1): #[Eppstein.XS.checkE6b._proof_1]
+    EppsteinClosureE6c (1): #[Eppstein.XS.checkE6c._proof_1]
+    EppsteinClosureN20 (1): #[Eppstein.XS.checkN20._proof_1]
+=== Eppstein.base16
+  closure size: 17721 declarations
+  axioms (this walk = #print axioms): #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (Lean's collectAxioms):       #[Classical.choice, Lean.ofReduceBool, Quot.sound, propext]
+  axioms (walking axiom types too):    #[Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound, propext]
+  declarations using Lean.ofReduceBool directly: 5
+    EppsteinClosureBStar1 (1): #[Eppstein.Cl.checkBStar_main._proof_1]
+    EppsteinClosureBStar2 (1): #[Eppstein.Cl.checkBStar_3a2_1._proof_1]
+    EppsteinClosureBStar3 (1): #[Eppstein.Cl.checkBStar_3a2_2._proof_1]
+    EppsteinClosureBStar4 (1): #[Eppstein.Cl.checkBStar_3a2_3._proof_1]
+    EppsteinClosureBStar5 (1): #[Eppstein.Cl.checkBStar_3a2_4._proof_1]
+=== library: 10129 declarations in modules Eppstein*
+  using Lean.ofReduceBool directly: 33
+  of these, outside the closure of every theorem above: 9
+    EppsteinCheckSmall: Eppstein.K33_hcCountD._proof_4
+    EppsteinCheckSmall: Eppstein.K33_hcThroughD._proof_4
+    EppsteinCheckSmall: Eppstein.K33_pmD._proof_4
+    EppsteinCheckSmall: Eppstein.K4_hcCountD._proof_4
+    EppsteinCheckSmall: Eppstein.K4_hcThroughD._proof_4
+    EppsteinCheckSmall: Eppstein.K4_pmD._proof_4
+    EppsteinCheckSmall: Eppstein.cube_hcCountD._proof_4
+    EppsteinCheckSmall: Eppstein.cube_hcThroughD._proof_4
+    EppsteinCheckSmall: Eppstein.graph10_hcCountD._proof_4
+  using sorryAx directly: 0 #[]
+  every library declaration using Lean.ofReduceBool, with the Boolean it evaluates:
+    EppsteinClosureBStar2: Eppstein.Cl.checkBStar_3a2_1._proof_1  [#[Eppstein.Cl.checkBStar_3a2_1._nativeDecide_1]]  in closure: true
+    EppsteinClosureBStar3: Eppstein.Cl.checkBStar_3a2_2._proof_1  [#[Eppstein.Cl.checkBStar_3a2_2._nativeDecide_1]]  in closure: true
+    EppsteinClosureBStar4: Eppstein.Cl.checkBStar_3a2_3._proof_1  [#[Eppstein.Cl.checkBStar_3a2_3._nativeDecide_1]]  in closure: true
+    EppsteinClosureBStar5: Eppstein.Cl.checkBStar_3a2_4._proof_1  [#[Eppstein.Cl.checkBStar_3a2_4._nativeDecide_1]]  in closure: true
+    EppsteinClosureBStar1: Eppstein.Cl.checkBStar_main._proof_1  [#[Eppstein.Cl.checkBStar_main._nativeDecide_1]]  in closure: true
+    EppsteinClosureB: Eppstein.Cl.checkB_fam2._proof_1  [#[Eppstein.Cl.checkB_fam2._nativeDecide_1]]  in closure: true
+    EppsteinClosureB: Eppstein.Cl.checkB_fam3a1._proof_1  [#[Eppstein.Cl.checkB_fam3a1._nativeDecide_1]]  in closure: true
+    EppsteinClosureB: Eppstein.Cl.checkB_fam3a2._proof_1  [#[Eppstein.Cl.checkB_fam3a2._nativeDecide_1]]  in closure: true
+    EppsteinClosureB: Eppstein.Cl.checkB_fam3c1._proof_1  [#[Eppstein.Cl.checkB_fam3c1._nativeDecide_1]]  in closure: true
+    EppsteinClosureB: Eppstein.Cl.checkB_fam3c2._proof_1  [#[Eppstein.Cl.checkB_fam3c2._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam1a._proof_1  [#[Eppstein.Cl.checkD5_fam1a._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam1b._proof_1  [#[Eppstein.Cl.checkD5_fam1b._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam2._proof_1  [#[Eppstein.Cl.checkD5_fam2._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam3a1._proof_1  [#[Eppstein.Cl.checkD5_fam3a1._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam3a2._proof_1  [#[Eppstein.Cl.checkD5_fam3a2._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam3b._proof_1  [#[Eppstein.Cl.checkD5_fam3b._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam3c1._proof_1  [#[Eppstein.Cl.checkD5_fam3c1._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.checkD5_fam3c2._proof_1  [#[Eppstein.Cl.checkD5_fam3c2._nativeDecide_1]]  in closure: true
+    EppsteinClosureB: Eppstein.Cl.membersB_ok._proof_1  [#[Eppstein.Cl.membersB_ok._nativeDecide_1]]  in closure: true
+    EppsteinClosureD5: Eppstein.Cl.membersD5_ok._proof_1  [#[Eppstein.Cl.membersD5_ok._nativeDecide_1]]  in closure: true
+    EppsteinCheckSmall: Eppstein.K33_hcCountD._proof_4  [#[Eppstein.K33_hcCountD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.K33_hcThroughD._proof_4  [#[Eppstein.K33_hcThroughD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.K33_pmD._proof_4  [#[Eppstein.K33_pmD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.K4_hcCountD._proof_4  [#[Eppstein.K4_hcCountD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.K4_hcThroughD._proof_4  [#[Eppstein.K4_hcThroughD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.K4_pmD._proof_4  [#[Eppstein.K4_pmD._nativeDecide_1]]  in closure: false
+    EppsteinClosureE6a: Eppstein.XS.checkE6a._proof_1  [#[Eppstein.XS.checkE6a._nativeDecide_1]]  in closure: true
+    EppsteinClosureE6b: Eppstein.XS.checkE6b._proof_1  [#[Eppstein.XS.checkE6b._nativeDecide_1]]  in closure: true
+    EppsteinClosureE6c: Eppstein.XS.checkE6c._proof_1  [#[Eppstein.XS.checkE6c._nativeDecide_1]]  in closure: true
+    EppsteinClosureN20: Eppstein.XS.checkN20._proof_1  [#[Eppstein.XS.checkN20._nativeDecide_1]]  in closure: true
+    EppsteinCheckSmall: Eppstein.cube_hcCountD._proof_4  [#[Eppstein.cube_hcCountD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.cube_hcThroughD._proof_4  [#[Eppstein.cube_hcThroughD._nativeDecide_1]]  in closure: false
+    EppsteinCheckSmall: Eppstein.graph10_hcCountD._proof_4  [#[Eppstein.graph10_hcCountD._nativeDecide_1]]  in closure: false
+  safe axioms declared in library modules: #[]
+  unsafe axiom-kind entries in library modules (compiler specializations): 361
+    of these, not named `..._spec_N`: #[]
+  Lean.reduceBool is an opaque: true; it mentions: #[Bool, Bool, letFun, True, Lean.trustCompiler]

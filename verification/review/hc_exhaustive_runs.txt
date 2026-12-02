@@ -1,0 +1,86 @@
+# Runs of hc_exhaustive.c: one headline per job, then totals; checked by base_cases_audit.py
+
+# n4_check: n=4, 1 job, both counts (A) and (B) on every diagram, check=1
+[n4_check] n=4 job=0/1 canonical=1 orbit_sum=1 maxh=3 mismatches=0
+[n4_check] best chords: 0-2 1-3
+# total: canonical=1 orbit_sum=1 (A003436=1) maxh=3 mismatches=0
+# merged hist: 3:1
+
+# n6_check: n=6, 1 job, both counts (A) and (B) on every diagram, check=1
+[n6_check] n=6 job=0/1 canonical=2 orbit_sum=4 maxh=6 mismatches=0
+[n6_check] best chords: 0-3 1-4 2-5
+# total: canonical=2 orbit_sum=4 (A003436=4) maxh=6 mismatches=0
+# merged hist: 3:1 6:1
+
+# n8_check: n=8, 1 job, both counts (A) and (B) on every diagram, check=1
+[n8_check] n=8 job=0/1 canonical=7 orbit_sum=31 maxh=6 mismatches=0
+[n8_check] best chords: 0-2 1-5 3-6 4-7
+# total: canonical=7 orbit_sum=31 (A003436=31) maxh=6 mismatches=0
+# merged hist: 3:2 4:1 5:2 6:2
+
+# n10_check: n=10, 1 job, both counts (A) and (B) on every diagram, check=1
+[n10_check] n=10 job=0/1 canonical=29 orbit_sum=293 maxh=12 mismatches=0
+[n10_check] best chords: 0-3 1-4 2-7 5-8 6-9
+# total: canonical=29 orbit_sum=293 (A003436=293) maxh=12 mismatches=0
+# merged hist: 3:5 4:3 5:4 6:8 7:4 8:4 12:1
+
+# n12_check: n=12, 1 job, both counts (A) and (B) on every diagram, check=1
+[n12_check] n=12 job=0/1 canonical=196 orbit_sum=3326 maxh=16 mismatches=0
+[n12_check] best chords: 0-3 1-4 2-5 6-9 7-10 8-11
+# total: canonical=196 orbit_sum=3326 (A003436=3326) maxh=16 mismatches=0
+# merged hist: 3:16 4:17 5:25 6:42 7:28 8:27 9:22 10:7 12:11 16:1
+
+# n14_check: n=14, 1 job, both counts (A) and (B) on every diagram, check=1
+[n14_check] n=14 job=0/1 canonical=1788 orbit_sum=44189 maxh=24 mismatches=0
+[n14_check] best chords: 0-3 1-4 2-7 5-8 6-11 9-12 10-13
+# total: canonical=1788 orbit_sum=44189 (A003436=44189) maxh=24 mismatches=0
+# merged hist: 3:60 4:86 5:129 6:254 7:210 8:280 9:254 10:139 11:125 12:145 13:30 14:42 16:25 18:5 24:4
+
+# n16_check: n=16, 1 job, both counts (A) and (B) on every diagram, check=1
+[n16_check] n=16 job=0/1 canonical=21994 orbit_sum=673471 maxh=32 mismatches=0
+[n16_check] best chords: 0-2 1-3 4-7 5-8 6-9 10-13 11-14 12-15
+# total: canonical=21994 orbit_sum=673471 (A003436=673471) maxh=32 mismatches=0
+# merged hist: 3:261 4:551 5:785 6:1680 7:1562 8:2749 9:2588 10:1960 11:2268 12:2596 13:1530 14:1236 15:652 16:802 17:166 18:348 19:34 20:80 21:10 22:42 24:89 32:5
+
+# n18_check: n=18, 1 job, both counts (A) and (B) on every diagram, check=1
+[n18_check] n=18 job=0/1 canonical=326115 orbit_sum=11588884 maxh=64 mismatches=0
+[n18_check] best chords: 0-3 1-4 2-5 6-9 7-10 8-11 12-15 13-16 14-17
+# total: canonical=326115 orbit_sum=11588884 (A003436=11588884) maxh=64 mismatches=0
+# merged hist: 3:1244 4:3625 5:4751 6:11324 7:11292 8:25503 9:22555 10:22293 11:27385 12:37940 13:28334 14:26058 15:22218 16:25738 17:13122 18:15044 19:7612 20:6962 21:3331 22:3540 23:902 24:3274 25:252 26:450 27:33 28:820 29:9 32:428 36:54 40:6 48:15 64:1
+
+# n20c: n=20, 12 jobs, both counts (A) and (B) on every diagram, check=1
+[n20c] n=20 job=0/12 canonical=488562 orbit_sum=19452371 maxh=64 mismatches=0
+[n20c] best chords: 0-2 1-3 4-6 5-7 8-11 9-12 10-13 14-17 15-18 16-19
+[n20c] n=20 job=1/12 canonical=495355 orbit_sum=19736890 maxh=64 mismatches=0
+[n20c] best chords: 0-2 1-3 4-7 5-8 6-9 10-12 11-13 14-17 15-18 16-19
+[n20c] n=20 job=2/12 canonical=506448 orbit_sum=20175924 maxh=48 mismatches=0
+[n20c] n=20 job=3/12 canonical=488429 orbit_sum=19466758 maxh=48 mismatches=0
+[n20c] n=20 job=4/12 canonical=495181 orbit_sum=19743031 maxh=48 mismatches=0
+[n20c] n=20 job=5/12 canonical=459002 orbit_sum=18301935 maxh=64 mismatches=0
+[n20c] best chords: 0-2 1-5 3-6 4-7 8-11 9-12 10-13 14-17 15-18 16-19
+[n20c] n=20 job=6/12 canonical=469709 orbit_sum=18704024 maxh=48 mismatches=0
+[n20c] n=20 job=7/12 canonical=436572 orbit_sum=17405264 maxh=48 mismatches=0
+[n20c] n=20 job=8/12 canonical=441708 orbit_sum=17602074 maxh=48 mismatches=0
+[n20c] n=20 job=9/12 canonical=427436 orbit_sum=17042610 maxh=48 mismatches=0
+[n20c] n=20 job=10/12 canonical=438363 orbit_sum=17471286 maxh=48 mismatches=0
+[n20c] n=20 job=11/12 canonical=431666 orbit_sum=17202730 maxh=64 mismatches=0
+[n20c] best chords: 0-3 1-4 2-5 6-9 7-10 8-11 12-15 13-17 14-18 16-19
+# total: canonical=5578431 orbit_sum=222304897 (A003436=222304897) maxh=64 mismatches=0
+# merged hist: 3:6261 4:25263 5:29434 6:76769 7:79955 8:224315 9:181547 10:218414 11:269502 12:456800 13:355897 14:376581 15:381043 16:509727 17:332548 18:384497 19:291794 20:324583 21:222752 22:212917 23:132115 24:173987 25:71584 26:71075 27:35835 28:51541 29:14294 30:17190 31:6209 32:23936 33:1577 34:3570 35:413 36:8118 37:119 38:643 39:116 40:3394 41:17 42:115 44:774 48:1145 56:8 64:57
+
+# n22: n=22, 11 jobs, count (A) only, check=0
+[n22] n=22 job=0/11 canonical=10143892 orbit_sum=445929310 maxh=72 mismatches=0
+[n22] n=22 job=1/11 canonical=9900897 orbit_sum=435275238 maxh=128 mismatches=0
+[n22] best chords: 0-2 1-3 4-7 5-8 6-9 10-13 11-14 12-15 16-19 17-20 18-21
+[n22] n=22 job=2/11 canonical=9572298 orbit_sum=420845175 maxh=96 mismatches=0
+[n22] n=22 job=3/11 canonical=9726008 orbit_sum=427502229 maxh=96 mismatches=0
+[n22] n=22 job=4/11 canonical=9869357 orbit_sum=433792271 maxh=72 mismatches=0
+[n22] n=22 job=5/11 canonical=9717138 orbit_sum=427104986 maxh=96 mismatches=0
+[n22] n=22 job=6/11 canonical=9962460 orbit_sum=437859455 maxh=72 mismatches=0
+[n22] n=22 job=7/11 canonical=9629536 orbit_sum=423312967 maxh=72 mismatches=0
+[n22] n=22 job=8/11 canonical=9371577 orbit_sum=411874969 maxh=128 mismatches=0
+[n22] best chords: 0-3 1-4 2-5 6-9 7-10 8-11 12-15 13-16 14-19 17-20 18-21
+[n22] n=22 job=9/11 canonical=9546642 orbit_sum=419715186 maxh=72 mismatches=0
+[n22] n=22 job=10/11 canonical=9586232 orbit_sum=421400333 maxh=96 mismatches=0
+# total: canonical=107026037 orbit_sum=4704612119 (A003436=4704612119) maxh=128 mismatches=0
+# merged hist: 3:32761 4:180244 5:182810 6:520558 7:556399 8:1904059 9:1384818 10:1943284 11:2355134 12:4830252 13:3636445 14:4341611 15:4704985 16:7416655 17:5090991 18:6265365 19:5522136 20:7335997 21:5540032 22:5864884 23:4829554 24:6397038 25:4050581 26:4187106 27:3183147 28:3562688 29:2102395 30:2076429 31:1296545 32:1811702 33:730425 34:775874 35:396269 36:672759 37:216392 38:283102 39:99267 40:292130 41:43321 42:100427 43:19385 44:92005 45:9142 46:36659 47:3565 48:83511 49:1655 50:16052 51:457 52:13542 53:347 54:5453 55:142 56:17055 58:1657 59:78 60:358 62:134 64:6978 65:22 66:85 72:882 80:174 96:123 128:5

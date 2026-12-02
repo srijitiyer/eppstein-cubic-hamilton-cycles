@@ -1,0 +1,7 @@
+F2   core x-y1 (x:1, y1:2): 8880 graphs (8880 even), max pm/alpha^(k-1) = 0.9449 at ('C6', 'C6'), tight(=) 0, violations 0 (0s)
+F3a1 core x1-x2 (1,1): 314 graphs (314 even), max pm/alpha^(k-1) = 1.1906 at ('C6',), tight(=) 12, violations 0 (0s)
+F3c1 core x1-x2-x3-x4 (x1:1, x4:1): 336 graphs (336 even), max pm/alpha^(k-1) = 1.2599 at ('K2',), tight(=) 0, violations 0 (0s)
+F3c2 core y-x1-x2-x3 (y:2, x3:1): 9776 graphs (9776 even), max pm/alpha^(k-1) = 1.0000 at ('C6', 'K2'), tight(=) 40, violations 0 (0s)
+F3a2 core y-x1-x2-z (y:2, z:2): 374904 graphs (374904 even), max pm/alpha^(k-1) = 1.1906 at ('K2', 'K2'), tight(=) 48, violations 0 (25s)
+TOTAL violations: 0
+"$PY" famcheck.py  25.84s user 0.10s system 99% cpu 26.005 total

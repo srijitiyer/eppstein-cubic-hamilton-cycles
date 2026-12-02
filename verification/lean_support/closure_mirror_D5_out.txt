@@ -1,0 +1,10 @@
+Fam1a   m=1 glTerms=1 combos=8  flagged=3  frames=14  spurious=0  certified=14  VIOLATION=0  (0.0s)
+Fam1b   m=2 glTerms=1 combos=81  flagged=2  frames=6  spurious=2  certified=4  VIOLATION=0  (0.0s)
+Fam2    m=3 glTerms=3 combos=897  flagged=43  frames=1012  spurious=1012  certified=0  VIOLATION=0  (0.1s)
+Fam3a1  m=2 glTerms=2 combos=63  flagged=6  frames=124  spurious=114  certified=10  VIOLATION=0  (0.1s)
+Fam3a2  m=4 glTerms=5 combos=14082  flagged=139  frames=3212  spurious=3204  certified=8  VIOLATION=0  (0.8s)
+Fam3b   m=3 glTerms=3 combos=897  flagged=11  frames=136  spurious=136  certified=0  VIOLATION=0  (0.8s)
+Fam3c1  m=2 glTerms=2 combos=73  flagged=5  frames=43  spurious=25  certified=18  VIOLATION=0  (0.8s)
+Fam3c2  m=3 glTerms=3 combos=591  flagged=17  frames=110  spurious=102  certified=8  VIOLATION=0  (0.8s)
+MODE D5: 8 members, girth >= 7
+TOTAL combos=16692  flagged=226  frames=4657  spurious=4595  certified=62  VIOLATION=0  (0.8s)

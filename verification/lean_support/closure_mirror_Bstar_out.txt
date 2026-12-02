@@ -1,0 +1,11 @@
+Fam1a   m=1 glTerms=1 combos=43  flagged=3  frames=14  spurious=0  certified=14  VIOLATION=0  (3.0s)
+Fam1b   m=2 glTerms=1 combos=2009  flagged=0  frames=0  spurious=0  certified=0  VIOLATION=0  (3.1s)
+Fam2    m=3 glTerms=3 combos=99215  flagged=192  frames=2236  spurious=1976  certified=260  VIOLATION=0  (3.7s)
+Fam3a1  m=2 glTerms=2 combos=1921  flagged=58  frames=368  spurious=240  certified=128  VIOLATION=0  (3.9s)
+Fam3a2  m=4 glTerms=5 combos=5471373  flagged=245  frames=2792  spurious=1400  certified=1392  VIOLATION=0  (17.8s)
+   combos by first-block member: {0: 111626, 1: 114304, 2: 113901, 3: 121807, 4: 120724, 5: 113902, 6: 130175, 7: 121155, 8: 128353, 9: 121155, 10: 128800, 11: 136391, 12: 120724, 13: 113765, 14: 121564, 15: 128377, 16: 113765, 17: 128377, 18: 143593, 19: 127944, 20: 120184, 21: 126993, 22: 107346, 23: 138201, 24: 145346, 25: 145787, 26: 126993, 27: 107346, 28: 107346, 29: 152941, 30: 150795, 31: 146297, 32: 135998, 33: 120184, 34: 107346, 35: 128355, 36: 120184, 37: 107346, 38: 107346, 39: 154684, 40: 154684, 41: 155131, 42: 144138}
+Fam3b   m=3 glTerms=3 combos=99215  flagged=12  frames=92  spurious=92  certified=0  VIOLATION=0  (18.1s)
+Fam3c1  m=2 glTerms=2 combos=1966  flagged=7  frames=40  spurious=0  certified=40  VIOLATION=0  (18.2s)
+Fam3c2  m=3 glTerms=3 combos=8925  flagged=13  frames=72  spurious=10  certified=62  VIOLATION=0  (18.3s)
+MODE Bstar: 43 members, girth >= 5
+TOTAL combos=5684667  flagged=530  frames=5614  spurious=3718  certified=1896  VIOLATION=0  (18.3s)

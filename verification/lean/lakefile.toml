@@ -1,0 +1,16 @@
+# Standalone Lake package for the Lean formalization of
+# "Every edge of a cubic graph lies in at most 2^floor(n/3) Hamilton cycles".
+# Build with `lake exe cache get` (Mathlib's prebuilt files) and then `lake build`.
+name = "eppstein_hc"
+version = "0.1.0"
+defaultTargets = ["EppsteinHC"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "EppsteinHC"
+srcDir = "."
+roots = ["EppsteinDefs", "EppsteinBasic", "EppsteinCheckSmall", "EppsteinGraph", "EppsteinSuppress", "EppsteinDigon", "EppsteinArith", "EppsteinCut", "EppsteinSwap", "EppsteinTriangle", "EppsteinSquare5b", "EppsteinSquare5c", "EppsteinTwoCut", "EppsteinDigonPin", "EppsteinPMBound", "EppsteinEdgeRed", "EppsteinTheoremM", "EppsteinDegree", "EppsteinPotential", "EppsteinPM", "EppsteinMTools", "EppsteinThmBGen", "EppsteinSmallM", "EppsteinFrames", "EppsteinStep1", "EppsteinStep2", "EppsteinStep3", "EppsteinStep4", "EppsteinSquare", "EppsteinSquare2", "EppsteinSquare3", "EppsteinMFinal", "EppsteinClosureDefs", "EppsteinClosureLemmas", "EppsteinClosureGlue", "EppsteinTotalTools", "EppsteinClosureDecomp", "EppsteinClosureSound", "EppsteinTotal", "EppsteinTotalCycles", "EppsteinSmallMaxGraphs", "EppsteinCycleIso", "EppsteinFamilies", "EppsteinClosureB", "EppsteinTheoremB", "EppsteinTotalIso", "EppsteinMain", "EppsteinClosureD5", "EppsteinTheoremD5", "EppsteinNecklace", "EppsteinTotalFinal", "EppsteinTotalMain", "EppsteinMembersEStar", "EppsteinClosureBStar1", "EppsteinClosureBStar2", "EppsteinClosureBStar3", "EppsteinClosureBStar4", "EppsteinClosureBStar5", "EppsteinTheoremBStar", "EppsteinExpansion", "EppsteinExpFrames", "EppsteinExcessDefs", "EppsteinExpFactor", "EppsteinGirthCycles", "EppsteinPentAdj", "EppsteinGirth7", "EppsteinPartE", "EppsteinExcessSound", "EppsteinClosureN20", "EppsteinClosureE6a", "EppsteinClosureE6b", "EppsteinClosureE6c", "EppsteinExcessGlue", "EppsteinExcessReal", "EppsteinExcess", "EppsteinBase16", "EppsteinExact", "EppsteinExactMain", "EppsteinWalk", "EppsteinFinal"]
